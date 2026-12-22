@@ -1,401 +1,195 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090909">
 <title>LUFFY OFFICIAL STORE | Gaming Top-Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
-:root{
-  --bg:#090909;
-  --panel:#141414;
-  --red:#c51628;
-  --gold:#d8ad55;
-  --white:#f7f4ee;
-  --muted:#999;
-}
+:root{--bg:#050505;--panel:#090909;--red:#ed1025;--blue:#168cff;--gold:#e6b84f;--white:#f8f7f4;--muted:#aaa}
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--white);
-  font-family:'Rajdhani',sans-serif;
-}
-a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
-header{
-  height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 7%;
-  border-bottom:1px solid #292020;
-  background:#090909;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-.logo{
-  font-family:Orbitron,sans-serif;
-  font-size:19px;
-  font-weight:800;
-  color:var(--gold);
-  letter-spacing:1px;
-}
-.logo span{color:var(--red)}
-nav{display:flex;gap:28px;color:#ddd;font-size:17px}
-nav a:hover{color:var(--gold)}
-.nav-btn{
-  background:var(--red);
-  color:white;
-  border:0;
-  padding:10px 20px;
-  font-weight:700;
-  border-radius:4px;
-}
-.hero{
-  min-height:510px;
-  padding:90px 8%;
-  display:flex;
-  align-items:center;
-  background:
-    linear-gradient(90deg,#090909 5%,rgba(9,9,9,.92) 48%,rgba(9,9,9,.35)),
-    radial-gradient(ellipse at 80% 45%,#64111c 0%,#210b0e 30%,#090909 70%);
-  border-bottom:1px solid #392020;
-}
-.hero-content{max-width:650px}
-.eyebrow{
-  color:var(--gold);
-  letter-spacing:4px;
-  font-weight:800;
-  font-size:14px;
-  margin-bottom:18px;
-}
-.hero h1{
-  font-family:Orbitron,sans-serif;
-  font-size:clamp(35px,6vw,66px);
-  line-height:1.13;
-  margin-bottom:18px;
-}
-.hero h1 span{color:var(--red)}
-.hero p{
-  color:#c4c0bd;
-  font-size:19px;
-  max-width:480px;
-  line-height:1.5;
-}
-.hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
-.primary,.secondary{
-  padding:13px 25px;
-  font-size:17px;
-  font-weight:800;
-  border-radius:3px;
-}
-.primary{background:var(--red);color:white;border:1px solid var(--red)}
-.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-.section{padding:65px 7%}
-.section-heading{text-align:center;margin-bottom:35px}
-.section-heading small{color:var(--gold);letter-spacing:4px;font-weight:800}
-.section-heading h2{
-  font-family:Orbitron,sans-serif;
-  font-size:clamp(24px,4vw,36px);
-  margin-top:10px;
-}
-.section-heading p{color:var(--muted);font-size:17px;margin-top:8px}
-.games{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:24px;
-  max-width:1050px;
-  margin:auto;
-}
-.game-card{
-  min-height:300px;
-  position:relative;
-  overflow:hidden;
-  border:1px solid #38302c;
-  border-radius:8px;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  padding:27px;
-  transition:.25s;
-}
-.game-card:hover{transform:translateY(-5px);border-color:var(--gold)}
-.mlbb{
-  background:
-    linear-gradient(0deg,#06111e 0%,rgba(5,15,27,.88) 42%,rgba(5,15,27,.05)),
-    radial-gradient(circle at 70% 25%,#68c6ec,#173b62 40%,#07101b 75%);
-}
-.bgmi{
-  background:
-    linear-gradient(0deg,#21120b 0%,rgba(28,15,8,.9) 42%,rgba(28,15,8,.05)),
-    radial-gradient(circle at 70% 25%,#d58b3a,#69351d 40%,#160d09 75%);
-}
-.game-tag{
-  font-size:12px;
-  letter-spacing:3px;
-  color:var(--gold);
-  font-weight:800;
-}
-.game-card h3{
-  font-family:Orbitron,sans-serif;
-  font-size:27px;
-  margin:8px 0;
-}
-.game-card p{color:#d4d0cc;font-size:16px}
-.game-card button{
-  align-self:flex-start;
-  margin-top:19px;
-  padding:11px 22px;
-  background:var(--red);
-  color:white;
-  border:0;
-  font-weight:800;
-  border-radius:3px;
-}
-.features{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-  max-width:1050px;
-  margin:auto;
-}
-.feature{
-  background:var(--panel);
-  padding:25px 18px;
-  text-align:center;
-  border:1px solid #292929;
-  border-radius:6px;
-}
-.feature .symbol{font-size:28px;color:var(--gold)}
-.feature h3{font-size:20px;margin:10px 0 5px}
-.feature p{color:var(--muted);font-size:15px}
-.support{
-  margin:0 7% 65px;
-  padding:35px 25px;
-  text-align:center;
-  background:linear-gradient(110deg,#260b10,#17110c);
-  border:1px solid #59302b;
-  border-radius:7px;
-}
-.support h2{font-family:Orbitron,sans-serif;font-size:25px}
-.support p{color:#c5bdb7;margin:12px 0 20px;font-size:17px}
-footer{
-  border-top:1px solid #292020;
-  padding:25px 7%;
-  text-align:center;
-  color:#888;
-  font-size:15px;
-}
-footer strong{color:var(--gold)}
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:30;
-  background:rgba(0,0,0,.85);
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Rajdhani,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.site-header{height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 3.2%;background:#050505;border-bottom:1px solid #b20b1c;position:sticky;top:0;z-index:20;box-shadow:0 4px 22px #000}
+.brand{display:flex;align-items:center;gap:10px;min-width:220px}
+.brand img{width:42px;height:42px;object-fit:cover;object-position:center;border-radius:8px}
+.brand-name{font-family:Orbitron,sans-serif;font-size:19px;font-weight:800;line-height:1.02;color:#f4c44f}
+.brand-name span{display:block;color:#f12b36;font-size:15px}
+.brand-skull{font-size:31px}
+.main-nav{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.2vw,34px);font-size:16px;font-weight:700;white-space:nowrap}
+.main-nav a{padding:10px 12px;border-radius:8px}
+.main-nav a.active,.main-nav a:hover{background:#26070b;border:1px solid #ef152b;box-shadow:0 0 13px #b9001d;color:white}
+.header-actions{display:flex;align-items:center;gap:15px;white-space:nowrap}
+.cart{font-size:23px;position:relative}
+.cart-count{position:absolute;top:-9px;right:-10px;background:#ed1025;border-radius:50%;font-size:11px;padding:1px 5px}
+.login-btn{border:1px solid #f0152a;color:#fff;background:#100608;border-radius:8px;padding:9px 15px;box-shadow:0 0 12px #8d0014}
+.hero{width:100%;background:#080808;border-bottom:2px solid #8f0b18;line-height:0}
+.hero img{display:block;width:100%;height:auto;max-width:100%}
+.games-wrap{padding:10px 1.2% 12px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.game-card{position:relative;display:block;overflow:hidden;border-radius:10px;line-height:0;background:#080808}
+.game-card img{display:block;width:100%;height:auto;transition:transform .25s}
+.game-card:hover img{transform:scale(1.015)}
+.game-card:focus-visible{outline:3px solid white;outline-offset:3px}
+.feature-strip{margin:0 1.2% 12px;min-height:72px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;border:2px solid #e50e25;border-left-color:#078cff;border-radius:12px;background:#050505;box-shadow:inset 0 0 13px #240006,0 0 12px #56000b}
+.feature{display:flex;justify-content:center;align-items:center;gap:13px;padding:12px 8px;border-right:1px solid #777;font-size:17px;line-height:1.1;font-weight:600}
+.feature:last-child{border:0}
+.feature-icon{font-size:29px;color:#ed1025}
+.lower{display:grid;grid-template-columns: .94fr 1.06fr;gap:18px;margin:0 1.2% 18px}
+.panel{min-height:132px;border:2px solid #d81025;border-radius:10px;background:#070707;overflow:hidden;box-shadow:0 0 12px #360009}
+.panel-title{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #86101d;font-size:22px;font-weight:800}
+.panel-title span{color:#f02b3b}
+.order-empty{display:flex;align-items:center;gap:13px;padding:17px;color:#c7c7c7;font-size:16px}
+.order-avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#1b1b1b;border:1px solid #555;font-size:22px}
+.whatsapp-panel{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 24px;background:linear-gradient(90deg,#080808 0%,#080808 42%,#190807 100%)}
+.whatsapp-copy h2{font-family:Orbitron,sans-serif;font-size:24px}
+.whatsapp-copy p{font-size:17px;color:#ddd;margin-top:5px}
+.wa-btn{display:inline-block;margin-top:12px;background:#13c957;color:#031608;border-radius:7px;padding:9px 18px;font-weight:800;box-shadow:0 0 13px #00a83f}
+.wa-mark{font-size:48px;color:#20d66a}
+.footer{border-top:1px solid #a20d1e;padding:20px 3%;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#aaa;font-size:14px}
+.footer strong{font-family:Orbitron,sans-serif;color:#e9b94f;font-size:18px}
+.footer-links{display:flex;gap:17px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:#000d;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}
-.modal-box{
-  width:100%;
-  max-width:430px;
-  background:#151515;
-  border:1px solid var(--gold);
-  border-radius:8px;
-  padding:25px;
+.modal-box{width:min(100%,440px);background:#101010;border:1px solid #e4b64b;border-radius:12px;padding:23px;box-shadow:0 0 30px #720014}
+.modal-box h2{font-family:Orbitron,sans-serif;font-size:21px;margin-bottom:7px}
+.modal-box p{color:#aaa;margin-bottom:15px}
+.modal-box label{display:block;color:#e7bd5b;margin:12px 0 5px;font-weight:700}
+.modal-box input{width:100%;padding:12px;background:#050505;border:1px solid #555;border-radius:5px;color:white;font-size:16px}
+.modal-actions{display:flex;gap:10px;margin-top:18px}
+.modal-actions button{flex:1;padding:12px;border:0;border-radius:5px;font-weight:800}
+.cancel{background:#333;color:white}.continue{background:#e20f26;color:white}
+.note{font-size:12px;color:#888;margin-top:12px}
+@media(max-width:850px){
+ .site-header{height:auto;min-height:60px;padding:8px 12px;gap:8px;flex-wrap:wrap}
+ .brand{min-width:0}.brand img{width:34px;height:34px}.brand-name{font-size:15px}.brand-name span{font-size:12px}.brand-skull{font-size:24px}
+ .main-nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start;gap:7px;font-size:14px;padding:3px 0}
+ .main-nav a{padding:7px 9px}
+ .header-actions{margin-left:auto}.login-btn{padding:7px 10px;font-size:13px}
+ .games{gap:10px}.feature-strip{grid-template-columns:repeat(5,1fr)}
+ .feature{gap:5px;font-size:13px;padding:9px 3px;flex-direction:column;text-align:center}.feature-icon{font-size:22px}
+ .lower{gap:10px}.panel-title{font-size:17px;padding:9px}.whatsapp-panel{padding:12px}.whatsapp-copy h2{font-size:18px}.whatsapp-copy p{font-size:14px}.wa-mark{font-size:34px}
 }
-.modal-box h2{
-  font-family:Orbitron,sans-serif;
-  font-size:21px;
-  margin-bottom:8px;
-}
-.modal-box p{color:#aaa;margin-bottom:18px}
-.modal-box label{display:block;margin:12px 0 5px;color:var(--gold)}
-.modal-box input{
-  width:100%;
-  padding:12px;
-  background:#090909;
-  border:1px solid #444;
-  color:white;
-  border-radius:4px;
-  font-size:16px;
-}
-.modal-actions{display:flex;gap:10px;margin-top:20px}
-.modal-actions button{flex:1;padding:12px;border-radius:4px;font-weight:800}
-.close-btn{background:#292929;color:white;border:1px solid #555}
-.send-btn{background:var(--red);color:white;border:0}
-@media(max-width:700px){
-  header{padding:0 5%;height:65px}
-  .logo{font-size:15px}
-  nav{display:none}
-  .hero{min-height:440px;padding:65px 7%}
-  .games{grid-template-columns:1fr}
-  .game-card{min-height:260px}
-  .features{grid-template-columns:1fr}
-  .section{padding:50px 6%}
-  .support{margin:0 6% 50px}
+@media(max-width:560px){
+ .games{grid-template-columns:1fr}
+ .games-wrap{padding:8px 2%}
+ .feature-strip{margin:0 2% 10px;grid-template-columns:repeat(5,minmax(0,1fr));min-height:72px}
+ .feature{font-size:11px;word-break:normal}.feature-icon{font-size:19px}
+ .lower{grid-template-columns:1fr;margin:0 2% 14px}
+ .panel{min-height:110px}
+ .footer{flex-direction:column;text-align:center}
+ .hero img{width:100%;height:auto}
 }
 </style>
 </head>
-
 <body>
-
-<header>
-  <a class="logo" href="#">LUFFY <span>OFFICIAL</span></a>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#games">Games</a>
-    <a href="#features">Why Us</a>
-    <a href="#support">Support</a>
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="Luffy Official Store home">
+    <span class="brand-skull">☠️</span><span class="brand-name">LUFFY<span>OFFICIAL STORE</span></span>
+  </a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a class="active" href="#home">◆ Home</a>
+    <a href="#games">🎮 Games⌄</a>
+    <a href="#offers">🔥 Special Offers</a>
+    <a href="#orders">▣ My Orders</a>
+    <a href="#account">♟ My Account⌄</a>
   </nav>
-  <button class="nav-btn" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">TOP UP</button>
+  <div class="header-actions">
+    <a class="cart" href="#cart" aria-label="Cart">🛒<span class="cart-count" id="cartCount">0</span></a>
+    <button class="login-btn" onclick="openAccount()">♙ Login / Register</button>
+  </div>
 </header>
 
-<main>
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">WELCOME TO THE GRAND LINE</div>
-    <h1>RECHARGE.<br><span>PLAY.</span> CONQUER.</h1>
-    <p>Your gaming journey deserves the best. Get ready to top up your favourite games with Luffy Official Store.</p>
-    <div class="hero-actions">
-      <button class="primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">TOP-UP NOW</button>
-      <a class="secondary" href="#support">CONTACT US</a>
+<main id="home">
+  <section class="hero" aria-label="Luffy Official Store banner">
+    <!-- Original user-provided banner. Kept intact and displayed proportionally. -->
+    <img src="assets/luffy-banner.png" alt="Original Luffy Official Store banner">
+  </section>
+
+  <section class="games-wrap" id="games" aria-label="Choose your game">
+    <div class="games">
+      <a class="game-card" href="#mlbb" onclick="openOrder(event,'Mobile Legends: Bang Bang')">
+        <img src="assets/mlbb-card.jpg" alt="Mobile Legends Diamonds and Passes — Recharge Now">
+      </a>
+      <a class="game-card" href="#bgmi" onclick="openOrder(event,'BGMI')">
+        <img src="assets/bgmi-card.jpg" alt="Battlegrounds Mobile India UC Packs and Royale Pass — Recharge Now">
+      </a>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="games">
-  <div class="section-heading">
-    <small>CHOOSE YOUR BATTLE</small>
-    <h2>SELECT YOUR GAME</h2>
-    <p>Choose a game to begin your top-up journey.</p>
-  </div>
+  <section class="feature-strip" aria-label="Store benefits">
+    <div class="feature"><span class="feature-icon">ϟ</span><span>Instant<br>Top-Up</span></div>
+    <div class="feature"><span class="feature-icon">🛡</span><span>100% Secure<br>&amp; Safe</span></div>
+    <div class="feature"><span class="feature-icon">🎧</span><span>24/7<br>Support</span></div>
+    <div class="feature"><span class="feature-icon">♔</span><span>Exclusive<br>Offers</span></div>
+    <div class="feature"><span class="feature-icon">♛</span><span>Trusted<br>by Gamers</span></div>
+  </section>
 
-  <div class="games">
-    <article class="game-card mlbb">
-      <span class="game-tag">MOBA • MOBILE</span>
-      <h3>MOBILE LEGENDS</h3>
-      <p>Diamonds and in-game top-ups.</p>
-      <button onclick="openOrder('Mobile Legends: Bang Bang')">TOP UP MLBB →</button>
-    </article>
-
-    <article class="game-card bgmi">
-      <span class="game-tag">BATTLE ROYALE</span>
-      <h3>BGMI</h3>
-      <p>UC and in-game top-ups.</p>
-      <button onclick="openOrder('BGMI')">TOP UP BGMI →</button>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="features">
-  <div class="section-heading">
-    <small>THE LUFFY EXPERIENCE</small>
-    <h2>WHY CHOOSE US?</h2>
-  </div>
-  <div class="features">
-    <div class="feature">
-      <div class="symbol">⚡</div>
-      <h3>Quick Processing</h3>
-      <p>Orders handled with care and attention.</p>
+  <section class="lower">
+    <div class="panel" id="orders">
+      <div class="panel-title"><span>▰ Recent Orders</span><a href="#orders" onclick="showOrders(event)">View All →</a></div>
+      <div class="order-empty"><span class="order-avatar">👤</span><span>Recent orders will appear here after the order system is connected.</span></div>
     </div>
-    <div class="feature">
-      <div class="symbol">🔒</div>
-      <h3>Secure Payments</h3>
-      <p>INR payments through UPI.</p>
+    <div class="panel whatsapp-panel" id="support">
+      <div class="whatsapp-copy"><h2>Need Help?</h2><p>Chat with us on WhatsApp</p><a class="wa-btn" href="#support" onclick="whatsappSetup(event)">◉ Chat Now →</a></div>
+      <div class="wa-mark">◉</div>
     </div>
-    <div class="feature">
-      <div class="symbol">🎧</div>
-      <h3>Player Support</h3>
-      <p>Get help with your orders when needed.</p>
-    </div>
-  </div>
-</section>
-
-<section class="support" id="support">
-  <h2>NEED HELP WITH YOUR ORDER?</h2>
-  <p>Our support team is here to help you.</p>
-  <a class="primary" href="https://wa.me/" target="_blank">WHATSAPP SUPPORT</a>
-</section>
+  </section>
 </main>
 
-<footer>
-  <strong>LUFFY OFFICIAL STORE</strong>
-  <p>© 2026 Luffy Official Store. All rights reserved.</p>
-  <p>Independent gaming top-up store. Not affiliated with game publishers.</p>
+<footer class="footer">
+  <strong>☠ LUFFY OFFICIAL STORE</strong>
+  <div class="footer-links"><a href="#terms">Terms &amp; Conditions</a><a href="#privacy">Privacy Policy</a><a href="#support">Contact Us</a></div>
+  <span>© 2026 Luffy Official Store</span>
 </footer>
 
-<div class="modal" id="orderModal">
-  <div class="modal-box">
-    <h2 id="modalTitle">PLACE YOUR ORDER</h2>
-    <p>Enter your player details to continue.</p>
-    <form id="orderForm">
-      <label for="playerId">Player ID</label>
-      <input id="playerId" required placeholder="Enter your Player ID">
-      <div id="serverField">
-        <label for="serverId">Server ID</label>
-        <input id="serverId" placeholder="Enter your Server ID">
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="close-btn" onclick="closeOrder()">CANCEL</button>
-        <button type="submit" class="send-btn">CONTINUE</button>
-      </div>
-    </form>
-  </div>
+<div class="modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal-box">
+  <h2 id="modalTitle">PLAYER DETAILS</h2>
+  <p>Enter your game details to begin your top-up.</p>
+  <form id="orderForm">
+   <label for="playerId">Player ID</label><input id="playerId" required autocomplete="off" placeholder="Enter Player ID">
+   <div id="serverField"><label for="serverId">Server ID</label><input id="serverId" autocomplete="off" placeholder="Enter Server ID"></div>
+   <div class="modal-actions"><button type="button" class="cancel" onclick="closeOrder()">CANCEL</button><button class="continue" type="submit">CONTINUE</button></div>
+  </form>
+  <div class="note">This is the front-end details step. Live ID validation, pack pricing and payment will be connected in the next build stage.</div>
+ </div>
 </div>
-
+<div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+ <div class="modal-box"><h2 id="accountTitle">LOGIN / REGISTER</h2><p>Customer accounts will be enabled when the secure account backend is connected.</p><div class="modal-actions"><button class="cancel" onclick="closeAccount()">CLOSE</button></div></div>
+</div>
 <script>
-let selectedGame = '';
-
-function openOrder(game){
-  selectedGame = game;
-  document.getElementById('modalTitle').textContent = game + ' ORDER';
-  document.getElementById('serverField').style.display =
-    game.includes('Mobile Legends') ? 'block' : 'none';
-  document.getElementById('serverId').required =
-    game.includes('Mobile Legends');
-  document.getElementById('orderModal').classList.add('show');
+let selectedGame='';
+function openOrder(event,game){
+ if(event) event.preventDefault();
+ selectedGame=game;
+ document.getElementById('modalTitle').textContent=game.toUpperCase()+' — PLAYER DETAILS';
+ const mlbb=game.includes('Mobile Legends');
+ document.getElementById('serverField').style.display=mlbb?'block':'none';
+ document.getElementById('serverId').required=mlbb;
+ document.getElementById('orderModal').classList.add('show');
 }
-
-function closeOrder(){
-  document.getElementById('orderModal').classList.remove('show');
-}
-
+function closeOrder(){document.getElementById('orderModal').classList.remove('show')}
+function openAccount(){document.getElementById('accountModal').classList.add('show')}
+function closeAccount(){document.getElementById('accountModal').classList.remove('show')}
+function showOrders(e){e.preventDefault();alert('Order history will be available after the order backend is connected.')}
+function whatsappSetup(e){e.preventDefault();alert('Please provide your store WhatsApp number so we can connect this button.')}
 document.getElementById('orderForm').addEventListener('submit',function(e){
-  e.preventDefault();
-
-  const player = document.getElementById('playerId').value.trim();
-  const server = document.getElementById('serverId').value.trim();
-
-  if(!player){
-    alert('Please enter your Player ID.');
-    return;
-  }
-
-  if(selectedGame.includes('Mobile Legends') && !server){
-    alert('Please enter your Server ID.');
-    return;
-  }
-
-  alert(
-    'Details received!\\nGame: ' + selectedGame +
-    '\\nPlayer ID: ' + player +
-    (server ? '\\nServer ID: ' + server : '') +
-    '\\n\\nThe next step will connect this form to the store order system.'
-  );
-  closeOrder();
+ e.preventDefault();
+ const player=document.getElementById('playerId').value.trim();
+ const server=document.getElementById('serverId').value.trim();
+ if(!player){alert('Please enter your Player ID.');return}
+ if(selectedGame.includes('Mobile Legends')&&!server){alert('Please enter your Server ID.');return}
+ alert('Player details captured in this page.\\nGame: '+selectedGame+'\\nPlayer ID: '+player+(server?'\\nServer ID: '+server:'')+'\\n\\nNext step: connect game ID validation, product packs and payment.');
+ closeOrder();
 });
-
-document.getElementById('orderModal').addEventListener('click',function(e){
-  if(e.target === this) closeOrder();
-});
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeOrder();closeAccount()}});
 </script>
-
 </body>
 </html>
