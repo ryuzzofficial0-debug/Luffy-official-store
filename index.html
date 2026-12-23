@@ -13,13 +13,8 @@
 
 <style>
 :root{
- --bg:#050505;
- --panel:#090909;
- --red:#ed1025;
- --blue:#168cff;
- --gold:#e6b84f;
- --white:#f8f7f4;
- --muted:#aaa;
+ --bg:#050505;--panel:#090909;--red:#ed1025;
+ --blue:#168cff;--gold:#e6b84f;--white:#f8f7f4;--muted:#aaa;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:115px}
@@ -28,11 +23,9 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 
 .site-header{
- min-height:64px;display:flex;align-items:center;
- justify-content:space-between;gap:18px;padding:0 3.2%;
- background:#050505;border-bottom:1px solid #b20b1c;
- position:sticky;top:0;z-index:20;
- box-shadow:0 4px 22px #000
+ min-height:64px;display:flex;align-items:center;justify-content:space-between;
+ gap:18px;padding:0 3.2%;background:#050505;border-bottom:1px solid #b20b1c;
+ position:sticky;top:0;z-index:20;box-shadow:0 4px 22px #000
 }
 .brand{display:flex;align-items:center;gap:10px;min-width:220px}
 .brand-name{font-family:Orbitron,sans-serif;font-size:19px;font-weight:800;line-height:1.02;color:#f4c44f}
@@ -56,46 +49,81 @@ button{font:inherit;cursor:pointer}
 .game-card:hover img{transform:scale(1.015)}
 
 .feature-strip{
- margin:0 1.2% 18px;min-height:72px;
- display:grid;grid-template-columns:repeat(5,1fr);
- align-items:center;border:2px solid #e50e25;
- border-left-color:#078cff;border-radius:12px;
+ margin:0 1.2% 18px;min-height:72px;display:grid;
+ grid-template-columns:repeat(5,1fr);align-items:center;
+ border:2px solid #e50e25;border-left-color:#078cff;border-radius:12px;
  background:#050505;box-shadow:inset 0 0 13px #240006,0 0 12px #56000b
 }
 .feature{display:flex;justify-content:center;align-items:center;gap:13px;padding:12px 8px;border-right:1px solid #777;font-size:17px;line-height:1.1;font-weight:600}
 .feature:last-child{border:0}
 .feature-icon{font-size:29px;color:#ed1025}
 
-/* BUYING SECTION */
+/* GAME ORDER AREA */
 .buy-section{
- margin:22px 2%;padding:22px 18px;
+ display:none;margin:22px 2%;padding:22px 18px;
  border:1px solid #8f1020;border-radius:12px;
  background:linear-gradient(145deg,#100607,#070707 60%,#100607);
- box-shadow:0 0 20px #32000a;
- scroll-margin-top:120px;
+ box-shadow:0 0 20px #32000a;scroll-margin-top:120px
 }
+.buy-section.active{display:block}
 .section-heading{
  text-align:center;font-family:Orbitron,sans-serif;
- font-size:clamp(20px,4vw,29px);color:var(--gold);
- margin-bottom:8px;
+ font-size:clamp(20px,4vw,29px);color:var(--gold);margin-bottom:8px
 }
 .section-sub{text-align:center;color:#aaa;font-size:16px;margin-bottom:20px}
-.buy-options{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.buy-option{
+.verify-card,.double-card,.packages-card,.checkout-card{
  border:1px solid #6e101c;border-radius:10px;
- background:#090909;padding:20px;text-align:center;
+ background:#090909;padding:18px;margin-bottom:16px
 }
-.buy-option h3{font-family:Orbitron,sans-serif;color:white;font-size:19px}
-.buy-option p{color:#aaa;margin:8px 0 15px}
-.buy-now{
- display:block;width:100%;padding:13px;
+.card-heading{font-family:Orbitron,sans-serif;color:var(--gold);font-size:18px;margin-bottom:7px}
+.card-description{color:#aaa;margin-bottom:14px}
+.field-label{display:block;color:#e7bd5b;margin:12px 0 5px;font-weight:700}
+.field-input{
+ width:100%;padding:13px;background:#050505;border:1px solid #555;
+ border-radius:6px;color:white;font-size:17px;outline:none
+}
+.field-input:focus{border-color:var(--gold)}
+.primary-btn{
+ display:block;width:100%;padding:13px;margin-top:16px;
  background:linear-gradient(90deg,#b90b20,#ed1025);
- color:white;border:0;border-radius:7px;
- font-family:Orbitron,sans-serif;font-weight:800;
- box-shadow:0 0 14px #9a0017;
+ color:white;border:0;border-radius:7px;font-family:Orbitron,sans-serif;
+ font-weight:800;box-shadow:0 0 14px #9a0017
 }
-.buy-now:active{transform:scale(.98)}
-.buy-icon{font-size:34px;margin-bottom:8px}
+.secondary-btn{
+ display:block;width:100%;padding:12px;margin-top:12px;
+ background:#17120a;color:var(--gold);border:1px solid #8b6827;
+ border-radius:7px;font-family:Orbitron,sans-serif;font-weight:700
+}
+.status-box{
+ display:none;margin-top:13px;padding:12px;border:1px solid #79551e;
+ border-radius:7px;background:#100d07;color:#e6b84f;line-height:1.4
+}
+.player-result{
+ display:none;margin-top:13px;padding:14px;
+ border:1px solid #79551e;border-radius:7px;background:#080808
+}
+.result-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #29221a}
+.result-row:last-child{border:0}
+.result-label{color:#999}
+.result-value{color:var(--gold);font-weight:700;text-align:right}
+.package-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}
+.package-card{
+ background:#090909;border:1px solid #55401a;border-radius:9px;
+ padding:15px 8px;color:white;text-align:center;transition:.2s
+}
+.package-card strong{display:block;color:#e6b84f;font-family:Orbitron,sans-serif;font-size:16px}
+.package-card span{display:block;margin-top:7px;font-size:19px;font-weight:800}
+.package-card.selected{border:2px solid #ed1025;background:#24070b;box-shadow:0 0 13px #ed1025}
+.package-card:focus-visible{outline:2px solid white}
+.package-card.unavailable{opacity:.55;cursor:not-allowed}
+.selected-info{
+ display:none;margin-top:14px;padding:13px;border:1px solid #6b4d1b;
+ border-radius:7px;color:#e6b84f
+}
+.checkout-card{text-align:center}
+.checkout-price{font-family:Orbitron,sans-serif;color:var(--gold);font-size:25px;margin:12px 0}
+.small-note{color:#888;font-size:13px;margin-top:12px;line-height:1.4}
+.back-btn{background:#333;color:white;border:0;border-radius:6px;padding:10px 16px;margin-top:12px}
 
 .lower{display:grid;grid-template-columns:.94fr 1.06fr;gap:18px;margin:0 1.2% 18px}
 .panel{min-height:132px;border:2px solid #d81025;border-radius:10px;background:#070707;overflow:hidden;box-shadow:0 0 12px #360009}
@@ -108,47 +136,18 @@ button{font:inherit;cursor:pointer}
 .whatsapp-copy p{font-size:17px;color:#ddd;margin-top:5px}
 .wa-btn{display:inline-block;margin-top:12px;background:#13c957;color:#031608;border-radius:7px;padding:9px 18px;font-weight:800}
 .wa-mark{font-size:48px;color:#20d66a}
-
 .footer{border-top:1px solid #a20d1e;padding:20px 3%;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#aaa;font-size:14px}
 .footer strong{font-family:Orbitron,sans-serif;color:#e9b94f;font-size:18px}
 .footer-links{display:flex;gap:17px;flex-wrap:wrap}
 
-/* POPUP */
 .modal{display:none;position:fixed;inset:0;z-index:50;background:#000d;align-items:center;justify-content:center;padding:12px}
 .modal.show{display:flex}
-.modal-box{
- width:min(100%,460px);max-height:92vh;overflow-y:auto;
- background:#101010;border:1px solid #e4b64b;
- border-radius:12px;padding:22px;
- box-shadow:0 0 30px #720014;
-}
+.modal-box{width:min(100%,460px);background:#101010;border:1px solid #e4b64b;border-radius:12px;padding:22px;box-shadow:0 0 30px #720014}
 .modal-box h2{font-family:Orbitron,sans-serif;font-size:20px;margin-bottom:7px;color:var(--gold)}
 .modal-box p{color:#aaa;margin-bottom:15px}
-.modal-box label{display:block;color:#e7bd5b;margin:12px 0 5px;font-weight:700}
-.modal-box input{width:100%;padding:12px;background:#050505;border:1px solid #555;border-radius:5px;color:white;font-size:16px}
 .modal-actions{display:flex;gap:10px;margin-top:18px}
 .modal-actions button{flex:1;padding:12px;border:0;border-radius:5px;font-weight:800}
 .cancel{background:#333;color:white}
-.continue{background:#e20f26;color:white}
-.note{font-size:12px;color:#888;margin-top:12px}
-
-.package-grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:10px;margin-top:16px;
-}
-.package-card{
- background:#090909;border:1px solid #55401a;
- border-radius:9px;padding:15px 8px;color:white;
- text-align:center;transition:.2s;
-}
-.package-card strong{display:block;color:#e6b84f;font-family:Orbitron,sans-serif;font-size:16px}
-.package-card span{display:block;margin-top:7px;font-size:19px;font-weight:800}
-.package-card.selected{border:2px solid #ed1025;background:#24070b;box-shadow:0 0 13px #ed1025}
-.package-card:focus-visible{outline:2px solid white}
-.player-summary{padding:12px;background:#080808;border:1px solid #6b4d1b;border-radius:7px;color:#e6b84f;margin-top:12px}
-.package-note{color:#999;font-size:12px;margin-top:12px}
-.coming-soon{opacity:.65;cursor:not-allowed}
-.selected-info{margin-top:12px;padding:12px;border:1px solid #6b4d1b;border-radius:7px;color:#e6b84f;display:none}
 
 @media(max-width:850px){
  .site-header{min-height:60px;padding:8px 12px;gap:8px;flex-wrap:wrap}
@@ -157,7 +156,6 @@ button{font:inherit;cursor:pointer}
  .main-nav a{padding:7px 9px}
  .header-actions{margin-left:auto}.login-btn{padding:7px 10px;font-size:13px}
  .games{gap:10px}
- .feature-strip{grid-template-columns:repeat(5,1fr)}
  .feature{gap:5px;font-size:13px;padding:9px 3px;flex-direction:column;text-align:center}
  .feature-icon{font-size:22px}
  .lower{gap:10px}.panel-title{font-size:17px;padding:9px}
@@ -172,8 +170,8 @@ button{font:inherit;cursor:pointer}
  .lower{grid-template-columns:1fr;margin:0 2% 14px}
  .panel{min-height:110px}
  .footer{flex-direction:column;text-align:center}
- .buy-options{grid-template-columns:1fr}
  .buy-section{padding:18px 12px}
+ .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -185,7 +183,6 @@ button{font:inherit;cursor:pointer}
   <span class="brand-skull">☠️</span>
   <span class="brand-name">LUFFY<span>OFFICIAL STORE</span></span>
  </a>
-
  <nav class="main-nav">
   <a class="active" href="#home">◆ Home</a>
   <a href="#games">🎮 Games⌄</a>
@@ -193,7 +190,6 @@ button{font:inherit;cursor:pointer}
   <a href="#orders" onclick="showOrders(event)">▣ My Orders</a>
   <a href="#account" onclick="openAccount();return false">♟ My Account</a>
  </nav>
-
  <div class="header-actions">
   <a class="cart" href="#buying" onclick="goToBuying(event)" aria-label="Cart">
    🛒<span class="cart-count" id="cartCount">0</span>
@@ -203,23 +199,19 @@ button{font:inherit;cursor:pointer}
 </header>
 
 <main id="home">
-
  <section class="hero">
-  <!-- Original banner kept unchanged -->
+  <!-- Original Luffy banner: kept unchanged -->
   <img src="luffy-banner.png" alt="Luffy Official Store banner">
  </section>
 
  <section class="games-wrap" id="games">
   <div class="games">
-
    <a class="game-card" href="#buying" onclick="chooseGame(event,'Mobile Legends: Bang Bang')">
     <img src="mlbb-card.jpg" alt="Mobile Legends Diamonds and Passes — Recharge Now">
    </a>
-
    <a class="game-card" href="#buying" onclick="chooseGame(event,'BGMI')">
     <img src="bgmi-card.jpg" alt="BGMI UC Packs and Royale Pass — Recharge Now">
    </a>
-
   </div>
  </section>
 
@@ -231,32 +223,66 @@ button{font:inherit;cursor:pointer}
   <div class="feature"><span class="feature-icon">♛</span><span>Trusted<br>by Gamers</span></div>
  </section>
 
- <!-- BUYING SECTION -->
+ <!-- PLAYER VERIFICATION AND PACKAGES -->
  <section class="buy-section" id="buying">
-  <h2 class="section-heading">⚔ CHOOSE YOUR GAME ⚔</h2>
-  <p class="section-sub">Select your game and start your top-up journey.</p>
+  <h2 class="section-heading" id="gameHeading">PLAYER VERIFICATION</h2>
+  <p class="section-sub" id="gameSub">Enter your game details to begin.</p>
 
-  <div class="buy-options">
+  <div class="verify-card" id="verifyArea">
+   <h3 class="card-heading">① PLAYER ID VERIFICATION</h3>
+   <p class="card-description">Enter your details. Your player name and region will be detected together after API verification is connected.</p>
 
-   <div class="buy-option">
-    <div class="buy-icon">💎</div>
-    <h3>MOBILE LEGENDS</h3>
-    <p>Diamonds, passes and more.</p>
-    <button class="buy-now" onclick="openOrder('Mobile Legends: Bang Bang')">
-     BUY NOW →
-    </button>
+   <label class="field-label" for="playerId">Player ID</label>
+   <input class="field-input" id="playerId" placeholder="Enter your Player ID" autocomplete="off">
+
+   <div id="serverField">
+    <label class="field-label" for="serverId">Server ID</label>
+    <input class="field-input" id="serverId" placeholder="Enter your Server ID" autocomplete="off">
    </div>
 
-   <div class="buy-option">
-    <div class="buy-icon">🎮</div>
-    <h3>BGMI</h3>
-    <p>UC packs and Royale Pass.</p>
-    <button class="buy-now" onclick="openOrder('BGMI')">
-     BUY NOW →
-    </button>
+   <button class="primary-btn" onclick="validatePlayer()">VALIDATE PLAYER ID &amp; SERVER →</button>
+
+   <div class="status-box" id="validationStatus">
+    Live player validation is not connected yet. Your details have not been verified.
    </div>
 
+   <div class="player-result" id="playerResult">
+    <div class="result-row">
+     <span class="result-label">Player Name</span>
+     <span class="result-value" id="resultName">Waiting for API</span>
+    </div>
+    <div class="result-row">
+     <span class="result-label">Region</span>
+     <span class="result-value" id="resultRegion">Waiting for API</span>
+    </div>
+   </div>
   </div>
+
+  <div class="double-card" id="doubleArea">
+   <h3 class="card-heading">② DOUBLE DIAMOND ELIGIBILITY</h3>
+   <p class="card-description">Check whether your MLBB account is eligible for the Double Diamond offer.</p>
+   <button class="secondary-btn" onclick="checkDoubleDiamond()">CHECK DOUBLE DIAMOND ELIGIBILITY</button>
+   <div class="status-box" id="doubleStatus">
+    Double Diamond API is not connected yet. Eligibility cannot be confirmed.
+   </div>
+  </div>
+
+  <div class="packages-card" id="packagesArea">
+   <h3 class="card-heading" id="packageHeading">③ SELECT YOUR PACKAGE</h3>
+   <p class="card-description">Choose your preferred top-up package below.</p>
+   <div class="package-grid" id="packageGrid"></div>
+   <div class="selected-info" id="selectedInfo"></div>
+  </div>
+
+  <div class="checkout-card" id="checkoutArea">
+   <h3 class="card-heading">④ BUY NOW</h3>
+   <p class="card-description" id="checkoutDescription">Select a package above to continue.</p>
+   <div class="checkout-price" id="checkoutPrice">₹ —</div>
+   <button class="primary-btn" onclick="buyNow()">BUY NOW →</button>
+   <p class="small-note">Player verification and recharge processing will require the live API and secure backend connection.</p>
+  </div>
+
+  <button class="back-btn" onclick="closeBuying()">← Back to Home</button>
  </section>
 
  <section class="lower">
@@ -280,7 +306,6 @@ button{font:inherit;cursor:pointer}
    <div class="wa-mark">◉</div>
   </div>
  </section>
-
 </main>
 
 <footer class="footer">
@@ -293,57 +318,6 @@ button{font:inherit;cursor:pointer}
  <span>© 2026 Luffy Official Store</span>
 </footer>
 
-<!-- ORDER MODAL -->
-<div class="modal" id="orderModal" role="dialog" aria-modal="true">
- <div class="modal-box">
-
-  <h2 id="modalTitle">PLAYER DETAILS</h2>
-  <p id="modalDescription">Enter your game details to begin your top-up.</p>
-
-  <form id="orderForm">
-
-   <label for="playerId">Player ID</label>
-   <input id="playerId" required autocomplete="off" placeholder="Enter Player ID">
-
-   <div id="serverField">
-    <label for="serverId">Server ID</label>
-    <input id="serverId" autocomplete="off" placeholder="Enter Server ID">
-   </div>
-
-   <div class="modal-actions">
-    <button type="button" class="cancel" onclick="closeOrder()">CANCEL</button>
-    <button class="continue" type="submit">CONTINUE</button>
-   </div>
-
-  </form>
-
-  <div id="packSection" style="display:none">
-
-   <div class="player-summary" id="playerSummary"></div>
-
-   <h3 style="margin-top:18px;color:#e6b84f" id="packHeading">
-    SELECT DIAMOND PACKAGE
-   </h3>
-
-   <div class="package-grid" id="packageGrid"></div>
-
-   <div class="selected-info" id="selectedInfo"></div>
-
-   <div class="modal-actions">
-    <button type="button" class="cancel" onclick="backToDetails()">BACK</button>
-    <button type="button" class="continue" onclick="proceedToPayment()">CONTINUE</button>
-   </div>
-
-   <p class="package-note">
-    Select a package to continue. Live payment and order processing are not connected yet.
-   </p>
-
-  </div>
-
- </div>
-</div>
-
-<!-- ACCOUNT MODAL -->
 <div class="modal" id="accountModal" role="dialog" aria-modal="true">
  <div class="modal-box">
   <h2>LOGIN / REGISTER</h2>
@@ -357,8 +331,9 @@ button{font:inherit;cursor:pointer}
 <script>
 let selectedGame='';
 let selectedPackage=null;
-let savedPlayer='';
-let savedServer='';
+let playerDetailsEntered=false;
+let playerActuallyVerified=false;
+let doubleDiamondChecked=false;
 
 const mlbbPackages=[
  {diamonds:5,price:15},
@@ -369,127 +344,128 @@ const mlbbPackages=[
  {diamonds:110,price:166},
  {diamonds:141,price:215},
  {diamonds:166,price:250},
- {diamonds:172,price:261},
  {diamonds:220,price:330},
  {diamonds:257,price:374},
  {diamonds:275,price:395}
 ];
 
-// BGMI prices have not been configured yet.
+// BGMI quantities only. Prices will be added when confirmed.
 const bgmiPackages=[
- {uc:60},
- {uc:325},
- {uc:660},
- {uc:1800},
- {uc:3850},
- {uc:8100}
+ {uc:60},{uc:325},{uc:660},{uc:1800},{uc:3850},{uc:8100}
 ];
+
+function scrollToSection(id){
+ document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
 
 function goToBuying(event){
  if(event)event.preventDefault();
- document.getElementById('buying').scrollIntoView({behavior:'smooth'});
+ if(!selectedGame){
+  alert('Please choose MLBB or BGMI first.');
+  scrollToSection('games');
+  return;
+ }
+ scrollToSection('buying');
 }
 
 function chooseGame(event,game){
  if(event)event.preventDefault();
- goToBuying();
+ openGame(game);
 }
 
-function openOrder(game){
+function openGame(game){
  selectedGame=game;
  selectedPackage=null;
- savedPlayer='';
- savedServer='';
+ playerDetailsEntered=false;
+ playerActuallyVerified=false;
+ doubleDiamondChecked=false;
 
  const mlbb=game.includes('Mobile Legends');
 
- document.getElementById('modalTitle').textContent=
-  game.toUpperCase()+' — PLAYER DETAILS';
+ document.getElementById('buying').classList.add('active');
+ document.getElementById('gameHeading').textContent=mlbb?'MOBILE LEGENDS TOP-UP':'BGMI UC TOP-UP';
+ document.getElementById('gameSub').textContent=mlbb?
+  'Verify your Player ID and Server ID before choosing diamonds.':
+  'Verify your Player ID before choosing your UC package.';
 
- document.getElementById('modalDescription').textContent=
-  'Enter your game details to begin your top-up.';
-
- document.getElementById('orderForm').style.display='block';
- document.getElementById('packSection').style.display='none';
-
- document.getElementById('serverField').style.display=
-  mlbb?'block':'none';
-
- document.getElementById('serverId').required=mlbb;
- document.getElementById('orderForm').reset();
-
- document.getElementById('orderModal').classList.add('show');
-}
-
-function closeOrder(){
- document.getElementById('orderModal').classList.remove('show');
-}
-
-function openAccount(){
- document.getElementById('accountModal').classList.add('show');
-}
-
-function closeAccount(){
- document.getElementById('accountModal').classList.remove('show');
-}
-
-function backToDetails(){
- selectedPackage=null;
- document.getElementById('packSection').style.display='none';
- document.getElementById('orderForm').style.display='block';
-
- document.getElementById('modalTitle').textContent=
-  selectedGame.toUpperCase()+' — PLAYER DETAILS';
-
- document.getElementById('playerId').value=savedPlayer;
- document.getElementById('serverId').value=savedServer;
-
- document.getElementById('cartCount').textContent='0';
-}
-
-function showOrders(e){
- e.preventDefault();
- alert('Order history will be available after the order system is connected.');
-}
-
-function whatsappSetup(e){
- e.preventDefault();
- alert('Please provide your store WhatsApp number so we can connect this button.');
-}
-
-document.getElementById('orderForm').addEventListener('submit',function(e){
- e.preventDefault();
-
- savedPlayer=document.getElementById('playerId').value.trim();
- savedServer=document.getElementById('serverId').value.trim();
-
- if(!savedPlayer){
-  alert('Please enter your Player ID.');
-  return;
- }
-
- if(selectedGame.includes('Mobile Legends')&&!savedServer){
-  alert('Please enter your Server ID.');
-  return;
- }
-
- document.getElementById('playerSummary').textContent=
-  'Player ID: '+savedPlayer+
-  (savedServer?' | Server ID: '+savedServer:'');
-
- document.getElementById('orderForm').style.display='none';
- document.getElementById('packSection').style.display='block';
-
- selectedPackage=null;
- document.getElementById('cartCount').textContent='0';
+ document.getElementById('serverField').style.display=mlbb?'block':'none';
+ document.getElementById('playerId').value='';
+ document.getElementById('serverId').value='';
+ document.getElementById('validationStatus').style.display='none';
+ document.getElementById('playerResult').style.display='none';
+ document.getElementById('doubleStatus').style.display='none';
  document.getElementById('selectedInfo').style.display='none';
+ document.getElementById('checkoutPrice').textContent='₹ —';
+ document.getElementById('checkoutDescription').textContent='Select a package above to continue.';
+ document.getElementById('cartCount').textContent='0';
 
+ document.getElementById('doubleArea').style.display=mlbb?'block':'none';
+
+ renderPackages();
+ scrollToSection('buying');
+}
+
+function closeBuying(){
+ document.getElementById('buying').classList.remove('active');
+ scrollToSection('games');
+}
+
+function validatePlayer(){
+ const player=document.getElementById('playerId').value.trim();
+ const server=document.getElementById('serverId').value.trim();
+ const mlbb=selectedGame.includes('Mobile Legends');
+
+ if(!selectedGame){
+  alert('Please select a game first.');
+  return;
+ }
+ if(!player){
+  alert('Please enter your Player ID.');
+  document.getElementById('playerId').focus();
+  return;
+ }
+ if(mlbb&&!server){
+  alert('Please enter your Server ID.');
+  document.getElementById('serverId').focus();
+  return;
+ }
+
+ playerDetailsEntered=true;
+ playerActuallyVerified=false;
+
+ const status=document.getElementById('validationStatus');
+ status.style.display='block';
+ status.textContent='Details entered. Live ID, Server ID and automatic Region validation are not connected yet. Your account has NOT been verified.';
+
+ document.getElementById('playerResult').style.display='block';
+ document.getElementById('resultName').textContent='Pending API connection';
+ document.getElementById('resultRegion').textContent='Pending API connection';
+
+ document.getElementById('doubleStatus').style.display='none';
+ document.getElementById('cartCount').textContent='0';
+}
+
+function checkDoubleDiamond(){
+ const status=document.getElementById('doubleStatus');
+ status.style.display='block';
+
+ if(!playerDetailsEntered){
+  status.textContent='Please enter your Player ID and Server ID and validate your player details first.';
+  scrollToSection('verifyArea');
+  return;
+ }
+
+ status.textContent='Double Diamond eligibility API is not connected yet. Your eligibility has NOT been confirmed.';
+ doubleDiamondChecked=false;
+}
+
+function renderPackages(){
  const grid=document.getElementById('packageGrid');
- const heading=document.getElementById('packHeading');
+ const heading=document.getElementById('packageHeading');
  grid.innerHTML='';
 
  if(selectedGame.includes('Mobile Legends')){
-  heading.textContent='SELECT DIAMOND PACKAGE';
+  heading.textContent='③ SELECT YOUR DIAMOND PACKAGE';
 
   mlbbPackages.forEach(pack=>{
    const card=document.createElement('button');
@@ -503,31 +479,17 @@ document.getElementById('orderForm').addEventListener('submit',function(e){
    price.textContent='₹'+pack.price;
 
    card.append(title,price);
-
-   card.addEventListener('click',()=>{
-    document.querySelectorAll('.package-card').forEach(c=>{
-     c.classList.remove('selected');
-    });
-
-    card.classList.add('selected');
-    selectedPackage=pack;
-    document.getElementById('cartCount').textContent='1';
-
-    const info=document.getElementById('selectedInfo');
-    info.style.display='block';
-    info.textContent='Selected: '+pack.diamonds+
-     ' Diamonds — ₹'+pack.price;
-   });
-
+   card.addEventListener('click',()=>selectPackage(pack,card,'mlbb'));
    grid.appendChild(card);
   });
-
  }else{
-  heading.textContent='SELECT BGMI UC PACKAGE';
+  heading.textContent='③ SELECT YOUR BGMI UC PACKAGE';
 
   bgmiPackages.forEach(pack=>{
-   const card=document.createElement('div');
-   card.className='package-card coming-soon';
+   const card=document.createElement('button');
+   card.type='button';
+   card.className='package-card unavailable';
+   card.disabled=true;
 
    const title=document.createElement('strong');
    title.textContent=pack.uc+' UC';
@@ -540,44 +502,88 @@ document.getElementById('orderForm').addEventListener('submit',function(e){
   });
 
   document.getElementById('selectedInfo').style.display='block';
-  document.getElementById('selectedInfo').textContent=
-   'BGMI package prices will be added soon.';
+  document.getElementById('selectedInfo').textContent='BGMI package prices have not been configured yet.';
  }
+}
 
- document.getElementById('modalTitle').textContent=
-  selectedGame.toUpperCase()+' — PACKAGES';
+function selectPackage(pack,card,type){
+ if(type!=='mlbb')return;
 
- document.getElementById('modalDescription').textContent=
-  'Choose your preferred package below.';
-});
+ document.querySelectorAll('.package-card').forEach(c=>c.classList.remove('selected'));
+ card.classList.add('selected');
 
-function proceedToPayment(){
- if(!selectedPackage){
-  alert('Please select an available package first.');
+ selectedPackage=pack;
+ document.getElementById('cartCount').textContent='1';
+
+ const info=document.getElementById('selectedInfo');
+ info.style.display='block';
+ info.textContent='Selected: '+pack.diamonds+' Diamonds — ₹'+pack.price;
+
+ document.getElementById('checkoutDescription').textContent=
+  pack.diamonds+' Diamonds selected. Confirm your player verification before proceeding.';
+ document.getElementById('checkoutPrice').textContent='₹'+pack.price;
+
+ // Automatically move down to Buy Now after package selection.
+ setTimeout(()=>scrollToSection('checkoutArea'),150);
+}
+
+function buyNow(){
+ if(!selectedGame){
+  alert('Please select a game first.');
+  scrollToSection('games');
   return;
  }
 
- alert(
-  'PACKAGE SELECTED!\\n\\n'+
-  selectedPackage.diamonds+' Diamonds\\n'+
-  'Price: ₹'+selectedPackage.price+
-  '\\n\\nPayment page will be built next. No payment has been made.'
- );
+ const player=document.getElementById('playerId').value.trim();
+ const server=document.getElementById('serverId').value.trim();
+ const mlbb=selectedGame.includes('Mobile Legends');
+
+ // Always return the buyer to verification if details are missing.
+ if(!player||(mlbb&&!server)){
+  alert('Please enter your Player ID'+(mlbb?' and Server ID':'')+' first.');
+  scrollToSection('verifyArea');
+  document.getElementById('playerId').focus();
+  return;
+ }
+
+ if(!playerActuallyVerified){
+  alert('Your Player ID'+(mlbb?' and Server ID':'')+' must be successfully verified before recharge. Live validation API is not connected yet.');
+  scrollToSection('verifyArea');
+  return;
+ }
+
+ if(!selectedPackage){
+  alert('Please select a package first.');
+  scrollToSection('packagesArea');
+  return;
+ }
+
+ // Payment and recharge will be connected after backend integration.
+ alert('Player verified and package selected. Payment and recharge processing will be added with the secure backend.');
 }
 
-document.querySelectorAll('.modal').forEach(modal=>{
- modal.addEventListener('click',e=>{
-  if(e.target===modal)modal.classList.remove('show');
- });
+function openAccount(){
+ document.getElementById('accountModal').classList.add('show');
+}
+function closeAccount(){
+ document.getElementById('accountModal').classList.remove('show');
+}
+function showOrders(e){
+ e.preventDefault();
+ alert('Order history will be available after the order system is connected.');
+}
+function whatsappSetup(e){
+ e.preventDefault();
+ alert('Please provide your store WhatsApp number so we can connect this button.');
+}
+
+document.getElementById('accountModal').addEventListener('click',e=>{
+ if(e.target.id==='accountModal')closeAccount();
 });
 
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){
-  closeOrder();
-  closeAccount();
- }
+ if(e.key==='Escape')closeAccount();
 });
 </script>
-
 </body>
 </html>
