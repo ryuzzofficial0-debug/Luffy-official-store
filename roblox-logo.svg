@@ -1,37 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
   <defs>
-    <radialGradient id="red">
-      <stop offset="0" stop-color="#ff3434"/>
-      <stop offset=".65" stop-color="#a90012"/>
-      <stop offset="1" stop-color="#160000"/>
+    <radialGradient id="bg">
+      <stop offset="0" stop-color="#ff3030"/>
+      <stop offset="0.7" stop-color="#a90016"/>
+      <stop offset="1" stop-color="#250006"/>
     </radialGradient>
-    <linearGradient id="silver" x2="0" y2="1">
-      <stop stop-color="#fff"/>
-      <stop offset="1" stop-color="#aeb7c7"/>
-    </linearGradient>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="9"/>
-    </filter>
   </defs>
 
-  <circle cx="300" cy="185" r="155" fill="#ff001e" opacity=".5" filter="url(#glow)"/>
-  <circle cx="300" cy="185" r="145" fill="url(#red)" stroke="#ff263d" stroke-width="5"/>
+  <circle cx="300" cy="185" r="165" fill="url(#bg)"
+          stroke="#ff2438" stroke-width="7"/>
 
-  <g fill="#ff182e" opacity=".8">
-    <rect x="75" y="100" width="38" height="38" transform="rotate(18 94 119)"/>
-    <rect x="485" y="100" width="38" height="38" transform="rotate(18 504 119)"/>
-    <rect x="95" y="260" width="25" height="25" transform="rotate(18 107 272)"/>
-    <rect x="480" y="260" width="25" height="25" transform="rotate(18 492 272)"/>
+  <g fill="#ff263b">
+    <rect x="85" y="105" width="38" height="38" transform="rotate(18 104 124)"/>
+    <rect x="477" y="105" width="38" height="38" transform="rotate(18 496 124)"/>
+    <rect x="105" y="260" width="25" height="25" transform="rotate(18 117 272)"/>
+    <rect x="470" y="260" width="25" height="25" transform="rotate(18 482 272)"/>
   </g>
 
-  <g transform="translate(300 160) rotate(18)">
-    <rect x="-85" y="-85" width="170" height="170" rx="5" fill="#111" stroke="#55000a" stroke-width="9"/>
-    <path d="M-75 -75 H75 V75 H-75 Z M-23 -23 V23 H23 V-23 Z"
-          fill="url(#silver)" fill-rule="evenodd" stroke="#252b35" stroke-width="5"/>
+  <g transform="translate(300 165) rotate(18)">
+    <rect x="-90" y="-90" width="180" height="180"
+          fill="#171717" stroke="#080808" stroke-width="8"/>
+    <rect x="-82" y="-82" width="164" height="164" fill="#f5f5f5"/>
+    <rect x="-27" y="-27" width="54" height="54" fill="#171717"/>
   </g>
 
   <text x="300" y="365" text-anchor="middle"
-        font-family="Arial Black, sans-serif" font-size="67"
-        font-weight="900" fill="#fff" stroke="#111" stroke-width="9"
-        paint-order="stroke">ROBLOX</text>
+        font-family="Arial, sans-serif" font-size="76"
+        font-weight="900" fill="white"
+        stroke="#111" stroke-width="7" paint-order="stroke">
+    ROBLOX
+  </text>
 </svg>
