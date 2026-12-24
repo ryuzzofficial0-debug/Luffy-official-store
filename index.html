@@ -173,6 +173,49 @@ button{font:inherit;cursor:pointer}
  .buy-section{padding:18px 12px}
  .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+ .roblox-card{
+  border:1px solid #ed1025;
+  background:linear-gradient(135deg,#160508,#080808 55%,#29070b);
+  min-height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  line-height:normal;
+  box-shadow:0 0 15px #50000b;
+}
+
+.roblox-art{
+  width:100%;
+  min-height:180px;
+  padding:25px 12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+}
+
+.roblox-logo{
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(25px,5vw,42px);
+  font-weight:900;
+  color:white;
+  text-shadow:0 0 15px #ed1025;
+}
+
+.roblox-sub{
+  color:#e6b84f;
+  font-family:Orbitron,sans-serif;
+  font-size:16px;
+  font-weight:800;
+}
+
+.roblox-bottom{
+  color:#fff;
+  font-size:14px;
+  font-weight:800;
+}
 </style>
 </head>
 
@@ -213,6 +256,14 @@ button{font:inherit;cursor:pointer}
 
     <a class="game-card" href="bgmi.html">
       <img src="bgmi-card.jpg" alt="BGMI UC Packs and Royale Pass">
+    </a>
+
+    <a class="game-card roblox-card" href="roblox.html">
+      <div class="roblox-art">
+        <span class="roblox-logo">ROBLOX</span>
+        <span class="roblox-sub">ROBUX TOP-UP</span>
+        <span class="roblox-bottom">SELECT YOUR ROBUX PACKAGE →</span>
+      </div>
     </a>
 
   </div>
