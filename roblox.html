@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>ROBLOX | LUFFY OFFICIAL STORE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#050505;
+  --panel:#0b0b0b;
+  --red:#ed1025;
+  --gold:#e6b84f;
+  --white:#f8f7f4;
+  --muted:#aaa;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Rajdhani',sans-serif;
+}
+
+header{
+  padding:17px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #351014;
+  background:#080808;
+}
+
+.brand{
+  font-family:'Orbitron',sans-serif;
+  font-size:17px;
+  font-weight:900;
+  color:var(--gold);
+}
+
+.back{
+  color:white;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:700;
+}
+
+.hero{
+  text-align:center;
+  padding:45px 15px 30px;
+  background:radial-gradient(ellipse at center,#35070d 0%,#100507 45%,#050505 80%);
+}
+
+.hero h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(27px,6vw,45px);
+  color:white;
+  text-shadow:0 0 18px #ed1025;
+}
+
+.hero h2{
+  color:var(--gold);
+  font-family:'Orbitron',sans-serif;
+  font-size:17px;
+  margin-top:12px;
+}
+
+.hero p{
+  color:var(--muted);
+  margin-top:12px;
+  font-size:16px;
+}
+
+.container{
+  width:92%;
+  max-width:1050px;
+  margin:30px auto;
+}
+
+.section-title{
+  font-family:'Orbitron',sans-serif;
+  font-size:19px;
+  color:var(--gold);
+  margin-bottom:18px;
+}
+
+.packages{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+
+.package{
+  background:linear-gradient(145deg,#151515,#080808);
+  border:1px solid #333;
+  border-radius:10px;
+  padding:19px 8px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.package:hover{
+  border-color:var(--red);
+  transform:translateY(-3px);
+}
+
+.package.active{
+  border:2px solid var(--red);
+  background:linear-gradient(145deg,#35070d,#100808);
+  box-shadow:0 0 16px #ed102540;
+}
+
+.robux{
+  font-family:'Orbitron',sans-serif;
+  font-size:20px;
+  font-weight:900;
+  color:white;
+}
+
+.package small{
+  display:block;
+  color:var(--gold);
+  margin-top:5px;
+  font-size:13px;
+}
+
+.price{
+  font-size:19px;
+  font-weight:700;
+  margin-top:10px;
+}
+
+.checkout{
+  margin-top:35px;
+  padding:23px;
+  border:1px solid #64101a;
+  border-radius:12px;
+  background:linear-gradient(145deg,#170609,#090909);
+}
+
+.checkout label{
+  display:block;
+  margin:18px 0 7px;
+  font-size:16px;
+  font-weight:700;
+}
+
+.checkout input{
+  width:100%;
+  padding:14px;
+  background:#050505;
+  color:white;
+  border:1px solid #555;
+  border-radius:7px;
+  outline:none;
+  font-family:inherit;
+  font-size:17px;
+}
+
+.checkout input:focus{
+  border-color:var(--red);
+}
+
+.selected{
+  margin-top:18px;
+  padding:15px;
+  background:#080808;
+  border:1px solid #333;
+  border-radius:8px;
+  line-height:1.8;
+}
+
+.selected span{
+  color:var(--gold);
+  font-weight:700;
+}
+
+.buy{
+  width:100%;
+  margin-top:20px;
+  padding:15px;
+  border:0;
+  border-radius:7px;
+  background:linear-gradient(90deg,#b80016,#ed1025);
+  color:white;
+  font-family:'Orbitron',sans-serif;
+  font-size:15px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.buy:active{
+  transform:scale(.98);
+}
+
+.notice{
+  margin-top:15px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+}
+
+#message{
+  margin-top:15px;
+  padding:12px;
+  border-radius:7px;
+  background:#111;
+  color:var(--gold);
+  display:none;
+  line-height:1.5;
+}
+
+footer{
+  text-align:center;
+  padding:25px 10px;
+  color:#777;
+  border-top:1px solid #222;
+  margin-top:40px;
+}
+
+@media(max-width:600px){
+  .packages{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">LUFFY OFFICIAL STORE</div>
+  <a class="back" href="index.html">← HOME</a>
+</header>
+
+<section class="hero">
+  <h1>ROBLOX</h1>
+  <h2>ROBUX TOP-UP</h2>
+  <p>Choose your Robux package</p>
+</section>
+
+<main class="container">
+
+  <h2 class="section-title">SELECT YOUR ROBUX</h2>
+
+  <div class="packages" id="packages"></div>
+
+  <section class="checkout" id="checkout">
+    <h2 class="section-title">BUY YOUR ROBUX</h2>
+
+    <label for="username">Roblox Username</label>
+    <input
+      type="text"
+      id="username"
+      placeholder="Enter your Roblox username"
+      autocomplete="off"
+    >
+
+    <div class="selected">
+      Selected Package: <span id="selectedRobux">None</span><br>
+      Total Price: <span id="selectedPrice">₹0.00</span>
+    </div>
+
+    <button class="buy" onclick="buyNow()">BUY NOW</button>
+
+    <div id="message"></div>
+
+    <p class="notice">
+      Username verification, payment processing and automatic Robux delivery
+      are not connected yet. Orders cannot be completed on this page until
+      the required API and payment system are integrated.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 LUFFY OFFICIAL STORE
+</footer>
+
+<script>
+const robuxPackages = [
+  {amount:50, price:46.05},
+  {amount:100, price:85.68},
+  {amount:200, price:166.01},
+  {amount:300, price:247.40},
+  {amount:400, price:329.87},
+  {amount:500, price:413.41},
+  {amount:600, price:494.80},
+  {amount:700, price:577.27},
+  {amount:800, price:658.67},
+  {amount:900, price:742.20},
+  {amount:1000, price:824.67},
+  {amount:2000, price:1647.20},
+  {amount:3000, price:2470.80},
+  {amount:4000, price:3293.33},
+  {amount:5000, price:4115.85}
+];
+
+let selectedPackage = null;
+
+const packageContainer = document.getElementById("packages");
+
+robuxPackages.forEach((item,index)=>{
+  const card = document.createElement("div");
+  card.className = "package";
+
+  card.innerHTML = `
+    <div class="robux">${item.amount.toLocaleString("en-IN")} R$</div>
+    <small>ROBUX</small>
+    <div class="price">₹${item.price.toLocaleString("en-IN",{
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    })}</div>
+  `;
+
+  card.addEventListener("click",()=>{
+    document.querySelectorAll(".package").forEach(p=>{
+      p.classList.remove("active");
+    });
+
+    card.classList.add("active");
+    selectedPackage = item;
+
+    document.getElementById("selectedRobux").textContent =
+      item.amount.toLocaleString("en-IN") + " Robux";
+
+    document.getElementById("selectedPrice").textContent =
+      "₹" + item.price.toLocaleString("en-IN",{
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+      });
+
+    document.getElementById("message").style.display="none";
+
+    document.getElementById("checkout").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+  });
+
+  packageContainer.appendChild(card);
+});
+
+function buyNow(){
+  const username = document.getElementById("username").value.trim();
+  const message = document.getElementById("message");
+
+  message.style.display="block";
+
+  if(!username){
+    message.textContent="Please enter your Roblox username first.";
+    document.getElementById("username").focus();
+    return;
+  }
+
+  if(!selectedPackage){
+    message.textContent="Please select a Robux package first.";
+    return;
+  }
+
+  message.textContent =
+    "Details received on this page: " +
+    username + " — " +
+    selectedPackage.amount.toLocaleString("en-IN") +
+    " Robux for ₹" +
+    selectedPackage.price.toLocaleString("en-IN",{
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    }) +
+    ". Live username verification, payment and delivery are not connected yet. No order or payment has been created.";
+}
+</script>
+
+</body>
+</html>
