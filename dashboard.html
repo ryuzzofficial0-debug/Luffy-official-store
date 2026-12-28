@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Dashboard | LUFFY OFFICIAL STORE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#050505;
+  color:white;
+  font-family:'Rajdhani',sans-serif;
+}
+
+header{
+  padding:20px;
+  background:#0b0b0b;
+  border-bottom:1px solid #ed1025;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-family:'Orbitron',sans-serif;
+  color:#e6b84f;
+  font-size:17px;
+  font-weight:900;
+}
+
+.menu a{
+  color:white;
+  text-decoration:none;
+  font-weight:700;
+}
+
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:22px;
+}
+
+.welcome{
+  padding:25px;
+  border:1px solid #ed1025;
+  border-radius:12px;
+  background:linear-gradient(135deg,#190306,#080808);
+  margin-bottom:22px;
+}
+
+.welcome h1{
+  font-family:'Orbitron',sans-serif;
+  font-size:22px;
+  color:#e6b84f;
+  margin-bottom:10px;
+}
+
+.welcome p{
+  color:#bbb;
+  font-size:16px;
+}
+
+.section-title{
+  font-family:'Orbitron',sans-serif;
+  font-size:16px;
+  margin:25px 0 15px;
+  color:#e6b84f;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.stat{
+  background:#111;
+  border:1px solid #292929;
+  padding:20px;
+  border-radius:10px;
+}
+
+.stat h2{
+  color:#ed1025;
+  font-family:'Orbitron',sans-serif;
+  font-size:22px;
+}
+
+.stat p{
+  color:#aaa;
+  margin-top:7px;
+}
+
+.actions{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.action{
+  display:block;
+  padding:20px 12px;
+  text-align:center;
+  text-decoration:none;
+  background:#111;
+  border:1px solid #ed1025;
+  border-radius:10px;
+  color:white;
+  font-weight:700;
+  font-size:17px;
+}
+
+.action:hover{
+  background:#26070b;
+}
+
+.orders{
+  background:#111;
+  border:1px solid #292929;
+  padding:22px;
+  border-radius:10px;
+  color:#aaa;
+  text-align:center;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  color:#666;
+  margin-top:30px;
+  border-top:1px solid #222;
+}
+
+@media(max-width:480px){
+  .container{padding:15px}
+  .welcome h1{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LUFFY OFFICIAL STORE</div>
+  <div class="menu">
+    <a href="index.html">HOME</a>
+  </div>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+  <h1>MY DASHBOARD</h1>
+  <p>Welcome to your gaming control center!</p>
+</section>
+
+<h2 class="section-title">ACCOUNT OVERVIEW</h2>
+
+<div class="stats">
+  <div class="stat">
+    <h2>0</h2>
+    <p>Total Orders</p>
+  </div>
+
+  <div class="stat">
+    <h2>0</h2>
+    <p>Successful Orders</p>
+  </div>
+</div>
+
+<h2 class="section-title">QUICK ACTIONS</h2>
+
+<div class="actions">
+  <a href="mlbb.html" class="action">MLBB TOP-UP</a>
+  <a href="bgmi.html" class="action">BGMI UC</a>
+  <a href="roblox.html" class="action">ROBUX</a>
+  <a href="index.html" class="action">BACK TO STORE</a>
+</div>
+
+<h2 class="section-title">RECENT ORDERS</h2>
+
+<div class="orders">
+  <p>No orders yet.</p>
+</div>
+
+</main>
+
+<footer>
+  © 2026 LUFFY OFFICIAL STORE<br>
+  Premium Gaming Top-Up Experience
+</footer>
+
+</body>
+</html>
