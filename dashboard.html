@@ -23,19 +23,17 @@ body{
   isolation:isolate;
 }
 
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
+body{
   background:
     linear-gradient(
-      rgba(5,5,5,.82),
+      rgba(5,5,5,.78),
       rgba(5,5,5,.88)
     ),
     url("assets/luffy-banner.png")
-    center center / cover no-repeat;
+    center center / cover fixed no-repeat;
+  color:white;
+  font-family:'Rajdhani',sans-serif;
+  min-height:100vh;
 }
 
 header{
