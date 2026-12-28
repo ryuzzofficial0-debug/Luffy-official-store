@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reseller Dashboard | LUFFY OFFICIAL STORE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:
+    linear-gradient(rgba(5,5,5,.78),rgba(5,5,5,.88)),
+    url("luffy-banner.png") center center / cover fixed no-repeat;
+  color:white;
+  font-family:'Rajdhani',sans-serif;
+  min-height:100vh;
+}
+
+header{
+  padding:18px 5%;
+  background:#080808;
+  border-bottom:1px solid #ed1025;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-family:'Orbitron',sans-serif;
+  color:#e6b84f;
+  font-size:16px;
+  font-weight:900;
+}
+
+.tag{
+  color:#ed1025;
+  font-weight:700;
+}
+
+.container{
+  max-width:1050px;
+  margin:auto;
+  padding:22px;
+}
+
+.welcome{
+  padding:25px;
+  background:rgba(10,10,10,.92);
+  border:1px solid #ed1025;
+  border-radius:12px;
+}
+
+.welcome h1{
+  font-family:'Orbitron',sans-serif;
+  color:#e6b84f;
+  font-size:21px;
+  margin-bottom:10px;
+}
+
+.welcome p{
+  color:#aaa;
+}
+
+.title{
+  color:#e6b84f;
+  font-family:'Orbitron',sans-serif;
+  font-size:15px;
+  margin:25px 0 15px;
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.stat{
+  padding:20px;
+  background:rgba(15,15,15,.95);
+  border:1px solid #292929;
+  border-radius:10px;
+}
+
+.stat h2{
+  color:#ed1025;
+  font-family:'Orbitron',sans-serif;
+  font-size:22px;
+}
+
+.stat p{
+  color:#aaa;
+  margin-top:8px;
+}
+
+.actions{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+
+.action{
+  padding:20px 10px;
+  text-align:center;
+  background:rgba(15,15,15,.95);
+  border:1px solid #ed1025;
+  border-radius:10px;
+  color:white;
+  font-weight:700;
+  font-size:16px;
+}
+
+.panel{
+  background:rgba(15,15,15,.95);
+  border:1px solid #292929;
+  padding:22px;
+  border-radius:10px;
+  color:#aaa;
+  text-align:center;
+}
+
+footer{
+  text-align:center;
+  padding:25px;
+  margin-top:30px;
+  border-top:1px solid #292929;
+  color:#777;
+}
+
+@media(max-width:480px){
+  .container{padding:15px}
+  .welcome h1{font-size:18px}
+  .logo{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LUFFY OFFICIAL STORE</div>
+  <div class="tag">RESELLER PANEL</div>
+</header>
+
+<main class="container">
+
+<section class="welcome">
+  <h1>RESELLER DASHBOARD</h1>
+  <p>Welcome, Partner! Manage your gaming reselling business.</p>
+</section>
+
+<h2 class="title">RESELLER OVERVIEW</h2>
+
+<div class="stats">
+
+  <div class="stat">
+    <h2>₹0</h2>
+    <p>Wallet Balance</p>
+  </div>
+
+  <div class="stat">
+    <h2>0</h2>
+    <p>Total Orders</p>
+  </div>
+
+  <div class="stat">
+    <h2>₹0</h2>
+    <p>Total Profit</p>
+  </div>
+
+  <div class="stat">
+    <h2>0</h2>
+    <p>Pending Orders</p>
+  </div>
+
+</div>
+
+<h2 class="title">RESELLER SERVICES</h2>
+
+<div class="actions">
+  <div class="action">PLACE NEW ORDER</div>
+  <div class="action">MY ORDERS</div>
+  <div class="action">WALLET & DEPOSIT</div>
+  <div class="action">MY PROFITS</div>
+  <div class="action">GAME PRICES</div>
+  <div class="action">ACCOUNT SETTINGS</div>
+</div>
+
+<h2 class="title">RECENT ORDERS</h2>
+
+<div class="panel">
+  <p>No reseller orders yet.</p>
+</div>
+
+</main>
+
+<footer>
+  © 2026 LUFFY OFFICIAL STORE<br>
+  Official Reseller Portal
+</footer>
+
+</body>
+</html>
