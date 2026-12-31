@@ -8,54 +8,43 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
- background:linear-gradient(#050505d9,#050505ed),url("luffy-banner.png") center/cover fixed;
- color:white;font-family:Rajdhani,sans-serif;min-height:100vh
-}
-header{
- background:#090909;border-bottom:1px solid #ed1025;
- padding:17px 20px;display:flex;justify-content:space-between;
- align-items:center;gap:10px
-}
+body{background:linear-gradient(#050505d9,#050505ed),url("luffy-banner.png") center/cover fixed;color:white;font-family:Rajdhani,sans-serif;min-height:100vh}
+header{background:#090909;border-bottom:1px solid #ed1025;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .logo{font:900 15px Orbitron;color:#e6b84f}
 .tag{font-weight:bold;color:#ed1025}
-.logout{
- background:#ed1025;border:0;color:white;padding:9px 13px;
- border-radius:6px;font-weight:bold;cursor:pointer
-}
+.logout,.save{background:#ed1025;border:0;color:white;padding:9px 13px;border-radius:6px;font-weight:bold;cursor:pointer}
 .container{max-width:1100px;margin:auto;padding:22px}
-.welcome{
- background:linear-gradient(135deg,#190306,#090909);
- border:1px solid #ed1025;border-radius:12px;padding:23px;margin-bottom:22px
-}
+.welcome{background:linear-gradient(135deg,#190306,#090909);border:1px solid #ed1025;border-radius:12px;padding:23px;margin-bottom:22px}
 h1,h2{font-family:Orbitron,sans-serif}
 h1{color:#e6b84f;font-size:21px;margin-bottom:10px}
 .welcome p{color:#aaa}
 .section-title{color:#e6b84f;font-size:15px;margin:25px 0 14px}
 .stats,.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat,.action,.panel{
- background:#111;border:1px solid #292929;border-radius:10px;padding:19px
-}
+.stat,.action,.panel{background:#111;border:1px solid #292929;border-radius:10px;padding:19px}
 .stat h2{color:#ed1025;font-size:23px}
 .stat p{color:#aaa;margin-top:8px}
-.actions .action{
- border-color:#ed1025;color:white;text-align:center;
- font:600 14px Rajdhani,sans-serif;cursor:pointer
-}
-.actions .action:hover{background:#28070b}
+.actions .action{border-color:#ed1025;color:white;text-align:center;font:600 14px Rajdhani,sans-serif;cursor:pointer}
 .panel{text-align:center;color:#aaa}
 .panel strong{color:#e6b84f}
-.notice{font-size:12px;color:#777;margin-top:10px}
+.notice{font-size:12px;color:#888;margin-top:10px}
+.price-panel{background:#101010;border:1px solid #ed1025;border-radius:10px;padding:15px;margin-bottom:16px}
+.price-panel h3{font:700 15px Orbitron;color:#e6b84f;margin-bottom:13px}
+.price-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:center;padding:11px 0;border-bottom:1px solid #292929}
+.price-row:last-child{border-bottom:0}
+.package{font-weight:700;color:white;font-size:14px}
+.price-row label{font-size:11px;color:#aaa;display:block;margin-bottom:5px}
+.price-row input{width:100%;background:#080808;border:1px solid #444;border-radius:5px;color:white;padding:9px;font:600 14px Rajdhani}
+.save{margin-top:14px;width:100%}
+.price-note{color:#888;font-size:12px;margin-top:12px;line-height:1.5}
+.game-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.game-tabs button{background:#111;color:white;border:1px solid #ed1025;padding:10px 14px;border-radius:6px;font-weight:bold}
+.game-tabs button.active{background:#ed1025}
 footer{text-align:center;padding:25px;color:#777;margin-top:30px;border-top:1px solid #292929}
-@media(min-width:650px){
- .stats{grid-template-columns:repeat(4,1fr)}
- .actions{grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:420px){.logo{font-size:12px}.container{padding:14px}}
+@media(min-width:650px){.stats{grid-template-columns:repeat(3,1fr)}.actions{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:420px){.logo{font-size:12px}.container{padding:14px}.price-row{gap:5px}.price-row input{padding:7px;font-size:12px}}
 </style>
 </head>
 <body>
-
 <header>
  <div class="logo">LUFFY OFFICIAL STORE</div>
  <div class="tag">ADMIN PANEL</div>
@@ -63,11 +52,10 @@ footer{text-align:center;padding:25px;color:#777;margin-top:30px;border-top:1px 
 </header>
 
 <main class="container">
-
 <section class="welcome">
  <h1>ADMIN DASHBOARD</h1>
  <p>Welcome, Captain! Manage your gaming store.</p>
- <p class="notice">Administrator account · Live data connection pending</p>
+ <p class="notice">Administrator account · Backend connection pending</p>
 </section>
 
 <h2 class="section-title">STORE OVERVIEW</h2>
@@ -90,6 +78,22 @@ footer{text-align:center;padding:25px;color:#777;margin-top:30px;border-top:1px 
  <div class="action">⚙️ STORE SETTINGS</div>
 </div>
 
+<h2 class="section-title">💰 PRICE MANAGEMENT</h2>
+<div class="panel" style="margin-bottom:15px">
+ <strong>TWO PRICE LEVELS</strong>
+ <p class="price-note">Set a separate customer price and reseller price for every package. No automatic discount is applied.</p>
+</div>
+
+<div class="game-tabs">
+ <button class="active" onclick="showGame('mlbb',this)">MLBB</button>
+ <button onclick="showGame('bgmi',this)">BGMI</button>
+ <button onclick="showGame('roblox',this)">ROBLOX</button>
+</div>
+
+<div id="priceList"></div>
+
+<p class="price-note">Important: These controls are currently a browser-only preview. Prices are not yet saved to the server or applied to live orders. Backend integration is required for permanent, secure pricing.</p>
+
 <h2 class="section-title">RECENT ORDERS</h2>
 <div class="panel">
  <strong>ORDER ACTIVITY</strong>
@@ -103,19 +107,80 @@ footer{text-align:center;padding:25px;color:#777;margin-top:30px;border-top:1px 
  <p style="margin-top:10px">Dashboard interface ready.</p>
  <p class="notice">Live management and admin authorization are not yet connected.</p>
 </div>
-
 </main>
 
-<footer>
- © 2026 LUFFY OFFICIAL STORE<br>
- Administrator Control Panel
-</footer>
+<footer>© 2026 LUFFY OFFICIAL STORE<br>Administrator Control Panel</footer>
 
 <script>
-function logout(){
- sessionStorage.removeItem('luffy_token');
- window.location.href='login.html';
+const packages={
+ mlbb:[
+ ["5 Diamonds",15],["11 Diamonds",35],["22 Diamonds",50],
+ ["56 Diamonds",120],["86 Diamonds",130],["110 Diamonds",166],
+ ["141 Diamonds",215],["166 Diamonds",250],["172 Diamonds",261],
+ ["220 Diamonds",330],["257 Diamonds",374],["275 Diamonds",395]
+ ],
+ bgmi:[
+ ["60 UC",0],["325 UC",0],["660 UC",0],
+ ["1800 UC",0],["3850 UC",0],["8100 UC",0]
+ ],
+ roblox:[
+ ["50 Robux",46.05],["100 Robux",85.68],["200 Robux",166.01],
+ ["300 Robux",247.40],["400 Robux",329.87],["500 Robux",413.41],
+ ["600 Robux",494.80],["700 Robux",577.27],["800 Robux",658.67],
+ ["900 Robux",742.20],["1000 Robux",824.67],
+ ["2000 Robux",1647.20],["3000 Robux",2470.80],
+ ["4000 Robux",3293.33],["5000 Robux",4115.85]
+ ]
+};
+
+let currentGame="mlbb";
+const resellerPrices={};
+
+function showGame(game,button){
+ currentGame=game;
+ document.querySelectorAll(".game-tabs button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ renderPrices();
 }
+
+function renderPrices(){
+ const list=document.getElementById("priceList");
+ list.innerHTML="";
+ packages[currentGame].forEach((item,index)=>{
+ const key=currentGame+"_"+index;
+ if(resellerPrices[key]===undefined)resellerPrices[key]="";
+ const row=document.createElement("div");
+ row.className="price-panel";
+ row.innerHTML=`
+ <h3>${item[0]}</h3>
+ <div class="price-row">
+ <div class="package">Package</div>
+ <div><label>Customer ₹</label><input type="number" min="0" step="0.01" id="customer_${index}" value="${item[1]}" /></div>
+ <div><label>Reseller ₹</label><input type="number" min="0" step="0.01" id="reseller_${index}" value="${resellerPrices[key]}" placeholder="Set price" /></div>
+ </div>`;
+ list.appendChild(row);
+ });
+ const save=document.createElement("button");
+ save.className="save";
+ save.textContent="SAVE "+currentGame.toUpperCase()+" PRICES";
+ save.onclick=savePrices;
+ list.appendChild(save);
+}
+
+function savePrices(){
+ packages[currentGame].forEach((item,index)=>{
+ const key=currentGame+"_"+index;
+ resellerPrices[key]=document.getElementById("reseller_"+index).value;
+ });
+ alert("Prices updated in this page only. Permanent saving needs backend connection.");
+}
+
+function logout(){
+ sessionStorage.removeItem("luffy_token");
+ window.location.href="login.html";
+}
+
+renderPrices();
 </script>
 </body>
 </html>
