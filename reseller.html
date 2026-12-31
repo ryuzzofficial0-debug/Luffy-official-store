@@ -9,16 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
   background:
     linear-gradient(rgba(5,5,5,.78),rgba(5,5,5,.88)),
-    url("luffy-banner.png") center center / cover fixed no-repeat;
+    url("luffy-banner.png") center center/cover fixed no-repeat;
   color:white;
   font-family:'Rajdhani',sans-serif;
   min-height:100vh;
@@ -31,18 +27,27 @@ header{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:12px;
 }
 
 .logo{
   font-family:'Orbitron',sans-serif;
   color:#e6b84f;
-  font-size:16px;
+  font-size:15px;
   font-weight:900;
 }
 
-.tag{
-  color:#ed1025;
+.tag{color:#ed1025;font-weight:700}
+
+.logout{
+  background:#ed1025;
+  border:0;
+  padding:9px 15px;
+  border-radius:5px;
+  color:white;
+  font-family:'Rajdhani',sans-serif;
   font-weight:700;
+  cursor:pointer;
 }
 
 .container{
@@ -65,9 +70,7 @@ header{
   margin-bottom:10px;
 }
 
-.welcome p{
-  color:#aaa;
-}
+.welcome p{color:#aaa}
 
 .title{
   color:#e6b84f;
@@ -92,13 +95,10 @@ header{
 .stat h2{
   color:#ed1025;
   font-family:'Orbitron',sans-serif;
-  font-size:22px;
+  font-size:19px;
 }
 
-.stat p{
-  color:#aaa;
-  margin-top:8px;
-}
+.stat p{color:#aaa;margin-top:8px}
 
 .actions{
   display:grid;
@@ -107,6 +107,7 @@ header{
 }
 
 .action{
+  display:block;
   padding:20px 10px;
   text-align:center;
   background:rgba(15,15,15,.95);
@@ -115,7 +116,10 @@ header{
   color:white;
   font-weight:700;
   font-size:16px;
+  text-decoration:none;
 }
+
+.action:active{background:#251010}
 
 .panel{
   background:rgba(15,15,15,.95);
@@ -124,6 +128,13 @@ header{
   border-radius:10px;
   color:#aaa;
   text-align:center;
+  line-height:1.7;
+}
+
+.note{
+  color:#e6b84f;
+  font-size:13px;
+  margin-top:8px;
 }
 
 footer{
@@ -137,7 +148,8 @@ footer{
 @media(max-width:480px){
   .container{padding:15px}
   .welcome h1{font-size:18px}
-  .logo{font-size:13px}
+  .logo{font-size:12px}
+  .tag{font-size:12px}
 }
 </style>
 </head>
@@ -147,6 +159,7 @@ footer{
 <header>
   <div class="logo">LUFFY OFFICIAL STORE</div>
   <div class="tag">RESELLER PANEL</div>
+  <button class="logout" onclick="logout()">LOGOUT</button>
 </header>
 
 <main class="container">
@@ -154,6 +167,7 @@ footer{
 <section class="welcome">
   <h1>RESELLER DASHBOARD</h1>
   <p>Welcome, Partner! Manage your gaming reselling business.</p>
+  <p class="note">Your reseller account information will appear here after backend connection.</p>
 </section>
 
 <h2 class="title">RESELLER OVERVIEW</h2>
@@ -161,42 +175,50 @@ footer{
 <div class="stats">
 
   <div class="stat">
-    <h2>₹0</h2>
+    <h2>--</h2>
     <p>Wallet Balance</p>
   </div>
 
   <div class="stat">
-    <h2>0</h2>
+    <h2>--</h2>
     <p>Total Orders</p>
   </div>
 
   <div class="stat">
-    <h2>₹0</h2>
+    <h2>--</h2>
     <p>Total Profit</p>
   </div>
 
   <div class="stat">
-    <h2>0</h2>
+    <h2>--</h2>
     <p>Pending Orders</p>
   </div>
 
 </div>
 
-<h2 class="title">RESELLER SERVICES</h2>
+<h2 class="title">PLACE NEW ORDER</h2>
 
 <div class="actions">
-  <div class="action">PLACE NEW ORDER</div>
+  <a class="action" href="mlbb.html">MOBILE LEGENDS</a>
+  <a class="action" href="bgmi.html">BGMI UC</a>
+  <a class="action" href="roblox.html">ROBLOX</a>
+  <a class="action" href="index.html">MAIN STORE</a>
+</div>
+
+<h2 class="title">RESELLER MANAGEMENT</h2>
+
+<div class="actions">
   <div class="action">MY ORDERS</div>
   <div class="action">WALLET & DEPOSIT</div>
   <div class="action">MY PROFITS</div>
-  <div class="action">GAME PRICES</div>
   <div class="action">ACCOUNT SETTINGS</div>
 </div>
 
 <h2 class="title">RECENT ORDERS</h2>
 
 <div class="panel">
-  <p>No reseller orders yet.</p>
+  <p>Reseller order history is not connected yet.</p>
+  <p class="note">Orders will appear here after the backend integration.</p>
 </div>
 
 </main>
@@ -205,6 +227,13 @@ footer{
   © 2026 LUFFY OFFICIAL STORE<br>
   Official Reseller Portal
 </footer>
+
+<script>
+function logout(){
+  sessionStorage.removeItem("luffy_token");
+  window.location.href="login.html";
+}
+</script>
 
 </body>
 </html>
