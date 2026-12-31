@@ -3,209 +3,119 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Panel | LUFFY OFFICIAL STORE</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard | LUFFY OFFICIAL STORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-  background:
-    linear-gradient(rgba(5,5,5,.78),rgba(5,5,5,.88)),
-    url("luffy-banner.png") center center / cover fixed no-repeat;
-  color:white;
-  font-family:'Rajdhani',sans-serif;
-  min-height:100vh;
+ background:linear-gradient(#050505d9,#050505ed),url("luffy-banner.png") center/cover fixed;
+ color:white;font-family:Rajdhani,sans-serif;min-height:100vh
 }
-
 header{
-  padding:18px 5%;
-  background:#080808;
-  border-bottom:1px solid #ed1025;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+ background:#090909;border-bottom:1px solid #ed1025;
+ padding:17px 20px;display:flex;justify-content:space-between;
+ align-items:center;gap:10px
 }
-
-.logo{
-  font-family:'Orbitron',sans-serif;
-  color:#e6b84f;
-  font-size:17px;
-  font-weight:900;
+.logo{font:900 15px Orbitron;color:#e6b84f}
+.tag{font-weight:bold;color:#ed1025}
+.logout{
+ background:#ed1025;border:0;color:white;padding:9px 13px;
+ border-radius:6px;font-weight:bold;cursor:pointer
 }
-
-.admin-tag{
-  color:#ed1025;
-  font-weight:700;
-}
-
-.container{
-  max-width:1100px;
-  margin:auto;
-  padding:22px;
-}
-
+.container{max-width:1100px;margin:auto;padding:22px}
 .welcome{
-  padding:25px;
-  border:1px solid #ed1025;
-  border-radius:12px;
-  background:rgba(10,10,10,.9);
-  margin-bottom:25px;
+ background:linear-gradient(135deg,#190306,#090909);
+ border:1px solid #ed1025;border-radius:12px;padding:23px;margin-bottom:22px
 }
-
-.welcome h1{
-  color:#e6b84f;
-  font-family:'Orbitron',sans-serif;
-  font-size:22px;
-  margin-bottom:10px;
+h1,h2{font-family:Orbitron,sans-serif}
+h1{color:#e6b84f;font-size:21px;margin-bottom:10px}
+.welcome p{color:#aaa}
+.section-title{color:#e6b84f;font-size:15px;margin:25px 0 14px}
+.stats,.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stat,.action,.panel{
+ background:#111;border:1px solid #292929;border-radius:10px;padding:19px
 }
-
-.welcome p{
-  color:#aaa;
-  font-size:16px;
+.stat h2{color:#ed1025;font-size:23px}
+.stat p{color:#aaa;margin-top:8px}
+.actions .action{
+ border-color:#ed1025;color:white;text-align:center;
+ font:600 14px Rajdhani,sans-serif;cursor:pointer
 }
-
-.section-title{
-  color:#e6b84f;
-  font-family:'Orbitron',sans-serif;
-  font-size:16px;
-  margin:25px 0 15px;
+.actions .action:hover{background:#28070b}
+.panel{text-align:center;color:#aaa}
+.panel strong{color:#e6b84f}
+.notice{font-size:12px;color:#777;margin-top:10px}
+footer{text-align:center;padding:25px;color:#777;margin-top:30px;border-top:1px solid #292929}
+@media(min-width:650px){
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .actions{grid-template-columns:repeat(3,1fr)}
 }
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
-.stat{
-  padding:20px;
-  background:rgba(15,15,15,.95);
-  border:1px solid #292929;
-  border-radius:10px;
-}
-
-.stat h2{
-  color:#ed1025;
-  font-family:'Orbitron',sans-serif;
-  font-size:23px;
-}
-
-.stat p{
-  color:#aaa;
-  margin-top:7px;
-  font-size:15px;
-}
-
-.actions{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
-.action{
-  padding:20px 10px;
-  background:rgba(15,15,15,.95);
-  border:1px solid #ed1025;
-  border-radius:10px;
-  color:white;
-  text-align:center;
-  font-size:16px;
-  font-weight:700;
-}
-
-.panel{
-  padding:22px;
-  background:rgba(15,15,15,.95);
-  border:1px solid #292929;
-  border-radius:10px;
-  color:#aaa;
-  text-align:center;
-}
-
-footer{
-  text-align:center;
-  padding:25px;
-  color:#777;
-  margin-top:35px;
-  border-top:1px solid #292929;
-}
-
-@media(max-width:480px){
-  .container{padding:15px}
-  .welcome h1{font-size:19px}
-  .logo{font-size:14px}
-}
+@media(max-width:420px){.logo{font-size:12px}.container{padding:14px}}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">LUFFY OFFICIAL STORE</div>
-  <div class="admin-tag">ADMIN PANEL</div>
+ <div class="logo">LUFFY OFFICIAL STORE</div>
+ <div class="tag">ADMIN PANEL</div>
+ <button class="logout" onclick="logout()">LOGOUT</button>
 </header>
 
 <main class="container">
 
 <section class="welcome">
-  <h1>ADMIN DASHBOARD</h1>
-  <p>Welcome, Captain! Manage your gaming store from here.</p>
+ <h1>ADMIN DASHBOARD</h1>
+ <p>Welcome, Captain! Manage your gaming store.</p>
+ <p class="notice">Administrator account · Live data connection pending</p>
 </section>
 
 <h2 class="section-title">STORE OVERVIEW</h2>
-
 <div class="stats">
-  <div class="stat">
-    <h2>0</h2>
-    <p>Total Orders</p>
-  </div>
-
-  <div class="stat">
-    <h2>0</h2>
-    <p>Pending Orders</p>
-  </div>
-
-  <div class="stat">
-    <h2>0</h2>
-    <p>Successful Orders</p>
-  </div>
-
-  <div class="stat">
-    <h2>0</h2>
-    <p>Total Customers</p>
-  </div>
+ <div class="stat"><h2>--</h2><p>Total Revenue (₹)</p></div>
+ <div class="stat"><h2>--</h2><p>Total Orders</p></div>
+ <div class="stat"><h2>--</h2><p>Pending Orders</p></div>
+ <div class="stat"><h2>--</h2><p>Successful Orders</p></div>
+ <div class="stat"><h2>--</h2><p>Total Customers</p></div>
+ <div class="stat"><h2>--</h2><p>Total Resellers</p></div>
 </div>
 
-<h2 class="section-title">MANAGEMENT</h2>
-
+<h2 class="section-title">MANAGEMENT CENTER</h2>
 <div class="actions">
-  <div class="action">ORDER MANAGEMENT</div>
-  <div class="action">CUSTOMER MANAGEMENT</div>
-  <div class="action">PAYMENT VERIFICATION</div>
-  <div class="action">GAME PACKAGES</div>
-  <div class="action">RESELLER MANAGEMENT</div>
-  <div class="action">STORE SETTINGS</div>
+ <div class="action">📦 ORDER MANAGEMENT</div>
+ <div class="action">👥 CUSTOMER MANAGEMENT</div>
+ <div class="action">💳 PAYMENT VERIFICATION</div>
+ <div class="action">🎮 GAME PACKAGES</div>
+ <div class="action">🤝 RESELLER MANAGEMENT</div>
+ <div class="action">⚙️ STORE SETTINGS</div>
 </div>
 
 <h2 class="section-title">RECENT ORDERS</h2>
-
 <div class="panel">
-  <p>No orders available yet.</p>
+ <strong>ORDER ACTIVITY</strong>
+ <p style="margin-top:12px">No verified order data loaded.</p>
+ <p class="notice">Orders will appear here after backend connection.</p>
+</div>
+
+<h2 class="section-title">SYSTEM STATUS</h2>
+<div class="panel">
+ <strong>LUFFY STORE ADMIN</strong>
+ <p style="margin-top:10px">Dashboard interface ready.</p>
+ <p class="notice">Live management and admin authorization are not yet connected.</p>
 </div>
 
 </main>
 
 <footer>
-  © 2026 LUFFY OFFICIAL STORE<br>
-  Administrator Control Panel
+ © 2026 LUFFY OFFICIAL STORE<br>
+ Administrator Control Panel
 </footer>
 
+<script>
+function logout(){
+ sessionStorage.removeItem('luffy_token');
+ window.location.href='login.html';
+}
+</script>
 </body>
 </html>
