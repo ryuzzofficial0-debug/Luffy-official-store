@@ -3,161 +3,58 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Customer Dashboard | LUFFY OFFICIAL STORE</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-  background:#050505;
-  color:white;
-  font-family:'Rajdhani',sans-serif;
-  position:relative;
-  isolation:isolate;
+ background:linear-gradient(#050505d9,#050505ed),url("luffy-banner.png") center/cover fixed;
+ color:white;font-family:Rajdhani,sans-serif;min-height:100vh
 }
-
-body{
-  background:
-    linear-gradient(
-      rgba(5,5,5,.78),
-      rgba(5,5,5,.88)
-    ),
-    url("luffy-banner.png")
-    center center / cover fixed no-repeat;
-  color:white;
-  font-family:'Rajdhani',sans-serif;
-  min-height:100vh;
-}
-
 header{
-  padding:20px;
-  background:#0b0b0b;
-  border-bottom:1px solid #ed1025;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+ background:#090909;border-bottom:1px solid #ed1025;
+ padding:17px 20px;display:flex;justify-content:space-between;
+ align-items:center;gap:12px
 }
-
-.logo{
-  font-family:'Orbitron',sans-serif;
-  color:#e6b84f;
-  font-size:17px;
-  font-weight:900;
+.logo{font:900 15px Orbitron;color:#e6b84f}
+header a{color:white;text-decoration:none;font-weight:bold}
+.container{max-width:1000px;margin:auto;padding:22px}
+.welcome,.panel{
+ background:linear-gradient(135deg,#190306,#090909);
+ border:1px solid #ed1025;border-radius:12px;padding:22px;margin-bottom:20px
 }
-
-.menu a{
-  color:white;
-  text-decoration:none;
-  font-weight:700;
-}
-
-.container{
-  max-width:1000px;
-  margin:auto;
-  padding:22px;
-}
-
-.welcome{
-  padding:25px;
-  border:1px solid #ed1025;
-  border-radius:12px;
-  background:linear-gradient(135deg,#190306,#080808);
-  margin-bottom:22px;
-}
-
-.welcome h1{
-  font-family:'Orbitron',sans-serif;
-  font-size:22px;
-  color:#e6b84f;
-  margin-bottom:10px;
-}
-
-.welcome p{
-  color:#bbb;
-  font-size:16px;
-}
-
-.section-title{
-  font-family:'Orbitron',sans-serif;
-  font-size:16px;
-  margin:25px 0 15px;
-  color:#e6b84f;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
+.welcome h1{font:700 21px Orbitron;color:#e6b84f;margin-bottom:10px}
+.welcome p{color:#bbb;font-size:16px}
+.section-title{font:700 15px Orbitron;color:#e6b84f;margin:25px 0 14px}
+.stats,.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .stat{
-  background:#111;
-  border:1px solid #292929;
-  padding:20px;
-  border-radius:10px;
+ background:#111;border:1px solid #333;border-radius:10px;padding:19px
 }
-
-.stat h2{
-  color:#ed1025;
-  font-family:'Orbitron',sans-serif;
-  font-size:22px;
+.stat h2{font:700 23px Orbitron;color:#ed1025}
+.stat p{color:#aaa;margin-top:8px}
+.actions a{
+ background:#111;border:1px solid #ed1025;border-radius:10px;
+ padding:19px 10px;text-align:center;text-decoration:none;
+ color:white;font-weight:700;font-size:17px
 }
-
-.stat p{
-  color:#aaa;
-  margin-top:7px;
+.actions a:hover{background:#28070b}
+.panel{text-align:center;color:#aaa;border-color:#292929}
+.panel strong{color:#e6b84f}
+.logout{
+ background:#ed1025;border:0;color:white;padding:10px 16px;
+ border-radius:6px;font-weight:bold;cursor:pointer;font-family:inherit
 }
-
-.actions{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
+.notice{font-size:13px;color:#888;margin-top:12px}
+footer{text-align:center;padding:25px;color:#777;border-top:1px solid #222}
+@media(min-width:650px){
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .actions{grid-template-columns:repeat(4,1fr)}
 }
-
-.action{
-  display:block;
-  padding:20px 12px;
-  text-align:center;
-  text-decoration:none;
-  background:#111;
-  border:1px solid #ed1025;
-  border-radius:10px;
-  color:white;
-  font-weight:700;
-  font-size:17px;
-}
-
-.action:hover{
-  background:#26070b;
-}
-
-.orders{
-  background:#111;
-  border:1px solid #292929;
-  padding:22px;
-  border-radius:10px;
-  color:#aaa;
-  text-align:center;
-}
-
-footer{
-  text-align:center;
-  padding:25px;
-  color:#666;
-  margin-top:30px;
-  border-top:1px solid #222;
-}
-
-@media(max-width:480px){
-  .container{padding:15px}
-  .welcome h1{font-size:19px}
+@media(max-width:420px){
+ .logo{font-size:12px}
+ .container{padding:14px}
 }
 </style>
 </head>
@@ -165,54 +62,84 @@ footer{
 <body>
 
 <header>
-  <div class="logo">LUFFY OFFICIAL STORE</div>
-  <div class="menu">
-    <a href="index.html">HOME</a>
-  </div>
+ <div class="logo">LUFFY OFFICIAL STORE</div>
+ <button class="logout" onclick="logout()">LOGOUT</button>
 </header>
 
 <main class="container">
 
 <section class="welcome">
-  <h1>MY DASHBOARD</h1>
-  <p>Welcome to your gaming control center!</p>
+ <h1>WELCOME, CAPTAIN!</h1>
+ <p>Your personal gaming control center.</p>
+ <p id="customerEmail" class="notice">Customer account</p>
 </section>
 
 <h2 class="section-title">ACCOUNT OVERVIEW</h2>
 
 <div class="stats">
-  <div class="stat">
-    <h2>0</h2>
-    <p>Total Orders</p>
-  </div>
-
-  <div class="stat">
-    <h2>0</h2>
-    <p>Successful Orders</p>
-  </div>
+ <div class="stat">
+  <h2 id="wallet">₹ --</h2>
+  <p>Wallet Balance</p>
+ </div>
+ <div class="stat">
+  <h2 id="total">--</h2>
+  <p>Total Orders</p>
+ </div>
+ <div class="stat">
+  <h2 id="success">--</h2>
+  <p>Successful Orders</p>
+ </div>
+ <div class="stat">
+  <h2 id="pending">--</h2>
+  <p>Pending Orders</p>
+ </div>
 </div>
 
 <h2 class="section-title">QUICK ACTIONS</h2>
 
 <div class="actions">
-  <a href="mlbb.html" class="action">MLBB TOP-UP</a>
-  <a href="bgmi.html" class="action">BGMI UC</a>
-  <a href="roblox.html" class="action">ROBUX</a>
-  <a href="index.html" class="action">BACK TO STORE</a>
+ <a href="mlbb.html">⚔️ MLBB TOP-UP</a>
+ <a href="bgmi.html">🎮 BGMI UC</a>
+ <a href="roblox.html">🧱 ROBUX</a>
+ <a href="index.html">🏠 STORE HOME</a>
 </div>
 
 <h2 class="section-title">RECENT ORDERS</h2>
 
-<div class="orders">
-  <p>No orders yet.</p>
+<div class="panel">
+ <strong>YOUR ORDER HISTORY</strong>
+ <p style="margin-top:12px">Order information will appear here.</p>
+ <p class="notice">No verified order data loaded yet.</p>
+</div>
+
+<h2 class="section-title">ACCOUNT INFORMATION</h2>
+
+<div class="panel">
+ <p>Account Email</p>
+ <strong id="accountEmail">Not loaded</strong>
+ <p class="notice">Your verified account information will appear here.</p>
 </div>
 
 </main>
 
 <footer>
-  © 2026 LUFFY OFFICIAL STORE<br>
-  Premium Gaming Top-Up Experience
+ © 2026 LUFFY OFFICIAL STORE<br>
+ Premium Gaming Top-Up Experience
 </footer>
+
+<script>
+function logout(){
+ sessionStorage.removeItem('luffy_token');
+ window.location.href='login.html';
+}
+
+// Display no invented customer or financial information.
+document.getElementById('customerEmail').textContent =
+ 'Your gaming account';
+
+document.getElementById('accountEmail').textContent =
+ 'Awaiting secure account connection';
+</script>
 
 </body>
 </html>
